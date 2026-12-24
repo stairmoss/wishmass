@@ -62,7 +62,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261224-4">
+  <link rel="stylesheet" href="style.css?v=20261225-6">
+  <!-- Vercel Web Analytics (static HTML integration — active on Vercel deployments, skipped locally to avoid 404) -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    if (
+      typeof location !== 'undefined' &&
+      !['localhost', '127.0.0.1'].includes(location.hostname) &&
+      !/^192\.168\.|^10\.|^172\.(1[6-9]|2\d|3[01])\./.test(location.hostname) &&
+      location.protocol === 'https:'
+    ) {
+      var vaScript = document.createElement('script');
+      vaScript.defer = true;
+      vaScript.src = '/_vercel/insights/script.js';
+      document.head.appendChild(vaScript);
+    }
+  </script>
 </head>
 <body>
   <!-- Shared reusable storybook botanical cluster symbol -->
@@ -530,6 +545,12 @@ _-*`\
         <video id="carol-mp4" class="carol-mp4" playsinline loop preload="none" hidden>
           <source src="assets/carol.mp4" type="video/mp4">
         </video>
+
+        <!-- Desktop Widescreen Seamless Backdrop (extends sky, hills, palms & courtyard edge-to-edge on wide monitors) -->
+        <div class="carol-wide-bg" aria-hidden="true">
+          <div class="carol-wide-hills"></div>
+          <div class="carol-wide-yard"></div>
+        </div>
 
         <!-- High-Detail Hand-Drawn Cartoon Carol Team Scene -->
         <svg class="carol-scene-svg" id="carol-scene-svg" viewBox="0 0 360 640" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Santa and carol team dancing with drums, trumpet, cymbals, star stick, coconut palms, and fireworks">
@@ -1992,15 +2013,17 @@ _-*`\
             <h2 class="p7-title">Create Your Own</h2>
 
             <div class="p7-form-stack">
-              <label class="p7-field">
-                <span>To:</span>
-                <input id="p7-to" type="text" maxlength="40" placeholder="Enter friend's name" autocomplete="off">
-              </label>
+              <div class="p7-row-2">
+                <label class="p7-field">
+                  <span>To:</span>
+                  <input id="p7-to" type="text" maxlength="40" placeholder="Enter friend's name" autocomplete="off">
+                </label>
 
-              <label class="p7-field">
-                <span>From:</span>
-                <input id="p7-from" type="text" maxlength="40" placeholder="Your name" autocomplete="off">
-              </label>
+                <label class="p7-field">
+                  <span>From:</span>
+                  <input id="p7-from" type="text" maxlength="40" placeholder="Your name" autocomplete="off">
+                </label>
+              </div>
 
               <label class="p7-field">
                 <span>Message Template:</span>
@@ -2191,6 +2214,6 @@ _-*`\
     </div>
   </div>
 
-  <script src="script.js?v=20261224-4"></script>
+  <script src="script.js?v=20261225-6"></script>
 </body>
 </html>
