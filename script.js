@@ -1576,10 +1576,14 @@
     sgFrontCtx.restore();
   }
 
-  // DeviceMotion 3D accelerometer delta shake support (HTTPS / localhost + iOS permission)
+  // DeviceMotion (3D accelerometer) + DeviceOrientation (gyroscope tilt) shake support
+  // NOTE: On many Android phones (e.g. vivo/budget models), e.acceleration returns {0,0,0} instead of null,
+  // so we MUST fall back to accelerationIncludingGravity delta + deviceorientation tilt!
   let lastShakeTime = 0;
   let lastAcc = null;
+  let lastOrient = null;
   let motionActive = false;
+  let motionAttached = false;
 
   const sgCueEl = $('#sg-cue');
   const isDesktopPointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -1596,46 +1600,72 @@
   updateSgCue();
   window.addEventListener('resize', updateSgCue);
 
+  function triggerFromMotion(dir, power, lift = 0.25) {
+    const now = Date.now();
+    if (now - lastShakeTime > 120) {
+      lastShakeTime = now;
+      triggerSnowGlobeShake(dir >= 0 ? 1 : -1, Math.max(0.35, Math.min(1.4, power)), lift);
+    }
+  }
+
   function handleDeviceMotion(e) {
     motionActive = true;
     if (state.stage !== 5) return;
 
-    // Prefer gravity-free linear acceleration when browser provides it
     const lin = e.acceleration;
     const raw = e.accelerationIncludingGravity;
-    let dx = 0, dy = 0, dz = 0, deltaMag = 0;
+    const linMag = lin ? Math.hypot(lin.x || 0, lin.y || 0, lin.z || 0) : 0;
 
-    if (lin && (lin.x !== null || lin.y !== null || lin.z !== null)) {
-      dx = lin.x || 0;
-      dy = lin.y || 0;
-      dz = lin.z || 0;
-      deltaMag = Math.hypot(dx, dy, dz);
-      if (deltaMag < 5.5) return;
-    } else if (raw) {
-      const rx = raw.x || 0, ry = raw.y || 0, rz = raw.z || 0;
-      if (lastAcc) {
-        dx = rx - lastAcc.x;
-        dy = ry - lastAcc.y;
-        dz = rz - lastAcc.z;
-        deltaMag = Math.hypot(dx, dy, dz);
+    // 1. Use linear acceleration ONLY when it reports non-zero movement
+    if (linMag > 0.15) {
+      if (linMag >= 3.2) {
+        triggerFromMotion(lin.x || 0, linMag / 7.5, Math.abs(lin.y || 0) * 0.06);
       }
-      lastAcc = { x: rx, y: ry, z: rz };
-      if (deltaMag < 8.5) return;
-    } else {
       return;
     }
 
-    const now = Date.now();
-    if (now - lastShakeTime > 115) {
-      lastShakeTime = now;
-      const dir = dx >= 0 ? 1 : -1;
-      const power = Math.min(2.1, deltaMag / 11);
-      triggerSnowGlobeShake(dir, power, Math.abs(dy) * 0.08);
+    // 2. Fallback: 3D delta on accelerationIncludingGravity (works on ALL Android accelerometers!)
+    if (raw && (raw.x !== null || raw.y !== null || raw.z !== null)) {
+      const rx = raw.x || 0;
+      const ry = raw.y || 0;
+      const rz = raw.z || 0;
+      if (lastAcc) {
+        const dx = rx - lastAcc.x;
+        const dy = ry - lastAcc.y;
+        const dz = rz - lastAcc.z;
+        const deltaMag = Math.hypot(dx, dy, dz);
+        if (deltaMag >= 5.0) {
+          triggerFromMotion(dx, deltaMag / 9.5, Math.abs(dy) * 0.05);
+        }
+      }
+      lastAcc = { x: rx, y: ry, z: rz };
     }
   }
 
+  function handleDeviceOrientation(e) {
+    if (state.stage !== 5) return;
+    const beta = typeof e.beta === 'number' ? e.beta : null;
+    const gamma = typeof e.gamma === 'number' ? e.gamma : null;
+    if (beta === null && gamma === null) return;
+    const b = beta || 0;
+    const g = gamma || 0;
+    if (lastOrient) {
+      const db = b - lastOrient.b;
+      const dg = g - lastOrient.g;
+      const mag = Math.hypot(db, dg);
+      // Gentle tilt or quick wrist flick triggers smooth snow swirl!
+      if (mag >= 9.5) {
+        triggerFromMotion(dg, mag / 22, Math.abs(db) * 0.02);
+      }
+    }
+    lastOrient = { b, g };
+  }
+
   function attachDeviceMotion() {
+    if (motionAttached) return;
+    motionAttached = true;
     window.addEventListener('devicemotion', handleDeviceMotion, { passive: true });
+    window.addEventListener('deviceorientation', handleDeviceOrientation, { passive: true });
     updateSgCue();
   }
 
@@ -1644,9 +1674,13 @@
     if (permBtn) {
       permBtn.hidden = false;
       permBtn.addEventListener('click', () => {
-        DeviceMotionEvent.requestPermission()
-          .then((res) => {
-            if (res === 'granted') {
+        const reqs = [DeviceMotionEvent.requestPermission()];
+        if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+          reqs.push(DeviceOrientationEvent.requestPermission().catch(() => 'denied'));
+        }
+        Promise.all(reqs)
+          .then(([mRes]) => {
+            if (mRes === 'granted') {
               attachDeviceMotion();
               permBtn.hidden = true;
             }
