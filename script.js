@@ -608,6 +608,7 @@
         carolAudio.play().catch(() => {});
       }
       if (typeof resizeCarolCanvas === 'function') resizeCarolCanvas();
+      if (typeof launchCarolOpeningSalvo === 'function') launchCarolOpeningSalvo();
     } else {
       if (carolAudio) {
         carolAudio.pause();
@@ -757,16 +758,29 @@
     if (!carolSnow.length) seedCarolSnow(w, h);
   }
 
-  function spawnRocket(w, h) {
+  function launchCarolOpeningSalvo() {
+    if (!carolCanvas) return;
+    const w = carolCanvas.clientWidth || window.innerWidth;
+    const h = carolCanvas.clientHeight || window.innerHeight;
+    carolRockets = [];
+    carolLastFw = 0;
+    spawnRocket(w, h, 0.28);
+    spawnRocket(w, h, 0.72);
+    // Also pop one instant bright burst high in the sky so it's immediately festive
+    burstFirework(w * 0.5, h * 0.16, '#ffd93d', '#ff6b6b');
+  }
+
+  function spawnRocket(w, h, xRatio) {
     const palette = ['#ff6b6b', '#ffd93d', '#6bcb77', '#fff8e7', '#ff9f43', '#f368e0', '#64dfdf'];
     const color = palette[Math.floor(Math.random() * palette.length)];
     const secondary = palette[Math.floor(Math.random() * palette.length)];
+    const rx = typeof xRatio === 'number' ? xRatio : (0.14 + Math.random() * 0.72);
     carolRockets.push({
-      x: w * (0.14 + Math.random() * 0.72),
-      y: h * 0.48,
-      targetY: h * (0.09 + Math.random() * 0.2),
-      vx: (Math.random() - 0.5) * 0.9,
-      vy: -(4.2 + Math.random() * 1.6),
+      x: w * rx,
+      y: h * 0.42,
+      targetY: h * (0.09 + Math.random() * 0.19),
+      vx: (Math.random() - 0.5) * 0.85,
+      vy: -(6.0 + Math.random() * 2.2),
       color,
       secondary,
       trail: []
@@ -775,34 +789,34 @@
 
   function burstFirework(cx, cy, color, secondary) {
     // Outer ring with glowing spark trails
-    const outerCount = 28;
+    const outerCount = 30;
     for (let i = 0; i < outerCount; i++) {
       const a = (Math.PI * 2 * i) / outerCount + (Math.random() - 0.5) * 0.14;
-      const spd = 1.9 + Math.random() * 2.1;
+      const spd = 1.8 + Math.random() * 2.5;
       carolParticles.push({
         x: cx, y: cy, px: cx, py: cy,
         vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
         life: 1, decay: 0.012 + Math.random() * 0.01,
-        r: 1.6 + Math.random() * 1.6, color, twinkle: i % 3 === 0
+        r: 1.7 + Math.random() * 1.7, color, twinkle: i % 3 === 0, core: false
       });
     }
     // Inner contrasting ring
-    const innerCount = 14;
+    const innerCount = 16;
     for (let i = 0; i < innerCount; i++) {
       const a = (Math.PI * 2 * i) / innerCount + 0.12;
-      const spd = 0.8 + Math.random() * 1.1;
+      const spd = 0.85 + Math.random() * 1.2;
       carolParticles.push({
         x: cx, y: cy, px: cx, py: cy,
         vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
-        life: 0.95, decay: 0.016 + Math.random() * 0.01,
-        r: 1.3 + Math.random() * 1.2, color: secondary, twinkle: true
+        life: 0.95, decay: 0.015 + Math.random() * 0.01,
+        r: 1.3 + Math.random() * 1.3, color: secondary, twinkle: true, core: false
       });
     }
     // Central bright flash core
     carolParticles.push({
       x: cx, y: cy, px: cx, py: cy,
-      vx: 0, vy: 0, life: 0.75, decay: 0.08,
-      r: 12, color: '#fff8d6', twinkle: false
+      vx: 0, vy: 0, life: 0.85, decay: 0.075,
+      r: 14, color: '#fff8d6', twinkle: false, core: true
     });
   }
 
@@ -817,10 +831,8 @@
 
     // Subtle falling night snow / stardust
     for (const s of carolSnow) {
-      if (!prefersReducedMotion) {
-        s.y += s.vy;
-        s.x += s.vx + Math.sin(t * 0.001 + s.phase) * 0.25;
-      }
+      s.y += s.vy;
+      s.x += s.vx + Math.sin(t * 0.001 + s.phase) * 0.25;
       if (s.y > h + 6) { s.y = -4; s.x = Math.random() * w; }
       if (s.x < -6) s.x = w + 4;
       if (s.x > w + 6) s.x = -4;
@@ -831,8 +843,9 @@
       carolCtx.fill();
     }
 
-    // Launch ascending rockets periodically
-    if (!prefersReducedMotion && t - carolLastFw > 950 && carolRockets.length < 3) {
+    // Launch ascending rockets periodically (even calmly if reduced-motion is on)
+    const fwGap = prefersReducedMotion ? 1800 : 880;
+    if ((carolLastFw === 0 || t - carolLastFw > fwGap) && carolRockets.length < 3) {
       carolLastFw = t;
       spawnRocket(w, h);
     }
@@ -844,14 +857,14 @@
       if (rk.trail.length > 10) rk.trail.shift();
       rk.x += rk.vx;
       rk.y += rk.vy;
-      rk.vy *= 0.985;
+      rk.vy *= 0.988;
 
       // Draw fading trail
       for (let i = 1; i < rk.trail.length; i++) {
         const ratio = i / rk.trail.length;
-        carolCtx.globalAlpha = ratio * 0.72;
+        carolCtx.globalAlpha = ratio * 0.78;
         carolCtx.strokeStyle = '#ffe599';
-        carolCtx.lineWidth = ratio * 2.4;
+        carolCtx.lineWidth = Math.max(0.5, ratio * 2.6);
         carolCtx.beginPath();
         carolCtx.moveTo(rk.trail[i - 1].x, rk.trail[i - 1].y);
         carolCtx.lineTo(rk.trail[i].x, rk.trail[i].y);
@@ -861,10 +874,10 @@
       carolCtx.globalAlpha = 1;
       carolCtx.fillStyle = '#ffffff';
       carolCtx.beginPath();
-      carolCtx.arc(rk.x, rk.y, 2.6, 0, Math.PI * 2);
+      carolCtx.arc(rk.x, rk.y, 2.8, 0, Math.PI * 2);
       carolCtx.fill();
 
-      if (rk.y <= rk.targetY || rk.vy > -1.2) {
+      if (rk.y <= rk.targetY || rk.vy > -1.4) {
         burstFirework(rk.x, rk.y, rk.color, rk.secondary);
       } else {
         nextRockets.push(rk);
@@ -872,38 +885,42 @@
     }
     carolRockets = nextRockets;
 
-    // Multi-ring fireworks particles with streak trails & twinkle
-    carolParticles = carolParticles.filter((p) => p.life > 0.02);
+    // Multi-ring fireworks particles with streak trails & safe positive radius
+    const nextParticles = [];
     for (const p of carolParticles) {
       p.px = p.x;
       p.py = p.y;
       p.x += p.vx;
       p.y += p.vy;
-      p.vy += 0.032;
+      p.vy += p.core ? 0 : 0.032;
       p.vx *= 0.984;
       p.life -= p.decay;
+      if (p.life <= 0.02) continue;
+      nextParticles.push(p);
 
       const flicker = p.twinkle ? (0.55 + 0.45 * Math.sin(t * 0.025 + p.x)) : 1;
-      carolCtx.globalAlpha = Math.max(0, p.life * flicker);
+      carolCtx.globalAlpha = Math.max(0, Math.min(1, p.life * flicker));
 
       // Motion streak for fast outer sparks
-      if (Math.hypot(p.vx, p.vy) > 0.4) {
+      if (!p.core && Math.hypot(p.vx, p.vy) > 0.35) {
         carolCtx.strokeStyle = p.color;
-        carolCtx.lineWidth = Math.max(1, p.r * 0.8);
+        carolCtx.lineWidth = Math.max(0.8, p.r * 0.85);
         carolCtx.beginPath();
         carolCtx.moveTo(p.px, p.py);
         carolCtx.lineTo(p.x, p.y);
         carolCtx.stroke();
       }
 
+      const drawR = Math.max(0.2, p.core ? p.r * p.life : p.r);
       carolCtx.fillStyle = p.color;
       carolCtx.beginPath();
-      carolCtx.arc(p.x, p.y, p.r * (p.r > 5 ? p.life : 1), 0, Math.PI * 2);
+      carolCtx.arc(p.x, p.y, drawR, 0, Math.PI * 2);
       carolCtx.fill();
     }
+    carolParticles = nextParticles;
 
     // Rising colorful glowing music notes from the trumpet & singers
-    if (!prefersReducedMotion && Math.random() < 0.085 && carolNotes.length < 18) {
+    if (Math.random() < 0.085 && carolNotes.length < 18) {
       const nColors = ['#ff8b7b', '#63d48f', '#f7d154', '#f8f4ec', '#ffbe76'];
       const origins = [0.16, 0.34, 0.5, 0.72, 0.84];
       const ox = origins[Math.floor(Math.random() * origins.length)];
@@ -923,8 +940,9 @@
       n.y += n.vy;
       n.x += Math.sin(t * 0.0042 + n.drift) * 0.65;
       n.life -= 0.0068;
+      if (n.life <= 0.02) continue;
       carolCtx.save();
-      carolCtx.globalAlpha = Math.max(0, n.life);
+      carolCtx.globalAlpha = Math.max(0, Math.min(1, n.life));
       carolCtx.font = `bold ${n.size}px sans-serif`;
       carolCtx.shadowColor = n.color;
       carolCtx.shadowBlur = 8;
@@ -2103,11 +2121,16 @@
       skyCtx.fill();
     }
 
-    animateCarolCanvas(t);
-    animateHappyCanvas();
-    animateReelFxCanvas(t);
-    animateSnowGlobe(t);
-    animatePetals();
+    try {
+      animateCarolCanvas(t);
+      animateHappyCanvas();
+      animateReelFxCanvas(t);
+      animateSnowGlobe(t);
+      animatePetals();
+    } catch (err) {
+      // Keep animation loop alive even if an individual effect errors
+      console.error('Animation loop error:', err);
+    }
     requestAnimationFrame(frame);
   }
 
