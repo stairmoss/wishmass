@@ -1156,53 +1156,53 @@
   // Mixed physical particles: dots (light), 6-pt crystal flakes (flutter), yellow stars (tumble), green sprigs (heavy)
   const sgParticles = [];
   if (sgBackCanvas && sgFrontCanvas) {
-    // 26 back dots (behind cottage for 3D depth)
-    for (let i = 0; i < 26; i++) {
+    // 30 back dots (behind cottage for 3D depth)
+    for (let i = 0; i < 30; i++) {
       sgParticles.push({
         layer: 'back', kind: 'dot',
-        x: Math.random() * 240, y: Math.random() * 190,
-        vx: (Math.random() - 0.5) * 0.25, vy: 0.22 + Math.random() * 0.35,
-        r: 1.2 + Math.random() * 1.6, rot: 0, vrot: 0, phase: Math.random() * Math.PI * 2,
+        x: 24 + Math.random() * 192, y: 16 + Math.random() * 165,
+        vx: (Math.random() - 0.5) * 0.25, vy: 0.24 + Math.random() * 0.36,
+        r: 1.4 + Math.random() * 1.8, rot: 0, vrot: 0, phase: Math.random() * Math.PI * 2,
         settled: 0
       });
     }
-    // 52 front snow dots
-    for (let i = 0; i < 52; i++) {
+    // 60 front snow dots
+    for (let i = 0; i < 60; i++) {
       sgParticles.push({
         layer: 'front', kind: 'dot',
-        x: Math.random() * 240, y: Math.random() * 190,
-        vx: (Math.random() - 0.5) * 0.3, vy: 0.25 + Math.random() * 0.42,
-        r: 1.4 + Math.random() * 2.1, rot: 0, vrot: 0, phase: Math.random() * Math.PI * 2,
+        x: 24 + Math.random() * 192, y: 16 + Math.random() * 165,
+        vx: (Math.random() - 0.5) * 0.32, vy: 0.28 + Math.random() * 0.44,
+        r: 1.5 + Math.random() * 2.3, rot: 0, vrot: 0, phase: Math.random() * Math.PI * 2,
         settled: 0
       });
     }
-    // 8 crystal 6-point snowflakes
-    for (let i = 0; i < 8; i++) {
+    // 14 crisp crystal 6-point snowflakes
+    for (let i = 0; i < 14; i++) {
       sgParticles.push({
         layer: 'front', kind: 'flake',
-        x: 30 + Math.random() * 180, y: 20 + Math.random() * 130,
-        vx: 0, vy: 0.32 + Math.random() * 0.25,
-        r: 4.5 + Math.random() * 2.5, rot: Math.random() * Math.PI, vrot: (Math.random() - 0.5) * 0.03,
+        x: 28 + Math.random() * 184, y: 18 + Math.random() * 140,
+        vx: 0, vy: 0.34 + Math.random() * 0.28,
+        r: 5.0 + Math.random() * 2.6, rot: Math.random() * Math.PI, vrot: (Math.random() - 0.5) * 0.035,
         phase: Math.random() * Math.PI * 2,
         settled: 0
       });
     }
-    // 6 yellow 5-point paper stars
-    for (let i = 0; i < 6; i++) {
+    // 8 yellow 5-point paper stars
+    for (let i = 0; i < 8; i++) {
       sgParticles.push({
         layer: 'front', kind: 'star',
-        x: 40 + Math.random() * 160, y: 24 + Math.random() * 120,
+        x: 34 + Math.random() * 172, y: 20 + Math.random() * 130,
         vx: 0, vy: 0.42 + Math.random() * 0.26,
-        r: 4.5 + Math.random() * 2, rot: Math.random() * Math.PI, vrot: (Math.random() - 0.5) * 0.05,
+        r: 4.8 + Math.random() * 2.1, rot: Math.random() * Math.PI, vrot: (Math.random() - 0.5) * 0.05,
         phase: Math.random() * Math.PI * 2,
         settled: 0
       });
     }
-    // 4 green pine sprigs (heavier — settle faster!)
-    for (let i = 0; i < 4; i++) {
+    // 5 green pine sprigs (heavier — settle faster!)
+    for (let i = 0; i < 5; i++) {
       sgParticles.push({
         layer: 'front', kind: 'sprig',
-        x: 45 + Math.random() * 150, y: 30 + Math.random() * 100,
+        x: 42 + Math.random() * 156, y: 26 + Math.random() * 110,
         vx: 0, vy: 0.65 + Math.random() * 0.3,
         r: 9, rot: Math.random() * Math.PI, vrot: (Math.random() - 0.5) * 0.06,
         phase: Math.random() * Math.PI * 2,
@@ -1279,21 +1279,23 @@
         sgDrag = { x, y };
       }
     };
-    sgAssembly.addEventListener('pointerdown', (e) => {
-      try { sgAssembly.setPointerCapture(e.pointerId); } catch (_) {}
-      startDrag(e.clientX, e.clientY);
-    });
-    sgAssembly.addEventListener('pointermove', (e) => moveDrag(e.clientX, e.clientY));
-    sgAssembly.addEventListener('pointerup', () => { sgDrag = null; });
-    sgAssembly.addEventListener('pointercancel', () => { sgDrag = null; });
-    // Explicit touch fallback for older Android WebViews / in-app browsers
-    sgAssembly.addEventListener('touchstart', (e) => {
-      if (e.touches && e.touches[0]) startDrag(e.touches[0].clientX, e.touches[0].clientY);
-    }, { passive: true });
-    sgAssembly.addEventListener('touchmove', (e) => {
-      if (e.touches && e.touches[0]) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
-    }, { passive: true });
-    sgAssembly.addEventListener('touchend', () => { sgDrag = null; }, { passive: true });
+    if (window.PointerEvent) {
+      sgAssembly.addEventListener('pointerdown', (e) => {
+        try { sgAssembly.setPointerCapture(e.pointerId); } catch (_) {}
+        startDrag(e.clientX, e.clientY);
+      });
+      sgAssembly.addEventListener('pointermove', (e) => moveDrag(e.clientX, e.clientY));
+      sgAssembly.addEventListener('pointerup', () => { sgDrag = null; });
+      sgAssembly.addEventListener('pointercancel', () => { sgDrag = null; });
+    } else {
+      sgAssembly.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) startDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      sgAssembly.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches[0]) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      sgAssembly.addEventListener('touchend', () => { sgDrag = null; }, { passive: true });
+    }
   }
   if ($('#sg-cue')) {
     $('#sg-cue').addEventListener('click', () => {
@@ -1316,8 +1318,8 @@
   }
 
   function drawFlake6(ctx, r) {
-    ctx.strokeStyle = 'rgba(255,255,255,0.94)';
-    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = 'rgba(255,255,255,0.96)';
+    ctx.lineWidth = 1.5;
     for (let i = 0; i < 6; i++) {
       const a = (Math.PI / 3) * i;
       ctx.beginPath();
@@ -1427,11 +1429,16 @@
           p.vy += (terminalVy - p.vy) * 0.1 * dt;
         }
 
-        // Viscous liquid drag + side-to-side flutter
+        // Viscous liquid drag + speed cap so big shakes swirl gracefully across the dome
         const dragX = Math.pow(0.968, dt);
         const dragY = Math.pow(0.976, dt);
         p.vx *= dragX;
         p.vy *= dragY;
+        const spd = Math.hypot(p.vx, p.vy);
+        if (spd > 7.8) {
+          p.vx = (p.vx / spd) * 7.8;
+          p.vy = (p.vy / spd) * 7.8;
+        }
         const flutter = Math.sin(t * swayFreq + p.phase) * swayAmp * dt;
         p.x += p.vx * dt + flutter;
         p.y += p.vy * dt;
