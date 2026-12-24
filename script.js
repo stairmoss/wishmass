@@ -202,7 +202,7 @@
       btn.classList.toggle('active', btn.dataset.tpl === state.tpl);
     });
 
-    document.title = `Merry Christmas, ${state.to}`;
+    document.title = `WishMass — Merry Christmas, ${state.to}`;
   }
 
   /* =========================================================
@@ -1773,12 +1773,138 @@
       copyTextWithFeedback(buildShareUrl(), $('#p7-copy-btn'), 'Copy Link');
     });
   }
+  function wrapCanvasText(ctx, text, maxWidth) {
+    const words = text.split(/\s+/);
+    const lines = [];
+    let current = '';
+    for (const w of words) {
+      const test = current ? `${current} ${w}` : w;
+      if (ctx.measureText(test).width > maxWidth && current) {
+        lines.push(current);
+        current = w;
+      } else {
+        current = test;
+      }
+    }
+    if (current) lines.push(current);
+    return lines;
+  }
+
+  function loadImg(src) {
+    return new Promise((resolve) => {
+      const im = new Image();
+      im.onload = () => resolve(im);
+      im.onerror = () => resolve(null);
+      im.src = src;
+    });
+  }
+
+  async function renderWishCardBlob() {
+    const W = 1080;
+    const H = 1920;
+    const c = document.createElement('canvas');
+    c.width = W;
+    c.height = H;
+    const ctx = c.getContext('2d');
+
+    ctx.fillStyle = '#a31820';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle double cream frame
+    ctx.strokeStyle = 'rgba(246, 239, 226, 0.72)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(44, 44, W - 88, H - 88);
+
+    const [leftImg, rightImg] = await Promise.all([
+      loadImg('assets/ascii-border-left.png'),
+      loadImg('assets/ascii-border-right.png')
+    ]);
+    const borderW = 196;
+    if (leftImg) {
+      const bh = borderW * (leftImg.height / leftImg.width);
+      ctx.drawImage(leftImg, 0, H - bh, borderW, bh);
+    }
+    if (rightImg) {
+      const bh = borderW * (rightImg.height / rightImg.width);
+      ctx.drawImage(rightImg, W - borderW, H - bh, borderW, bh);
+    }
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#f5d184';
+    ctx.font = '700 44px "Playfair Display", Georgia, serif';
+    ctx.fillText('WishMass', W / 2, 260);
+
+    ctx.fillStyle = 'rgba(246, 239, 226, 0.85)';
+    ctx.font = '600 30px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('A CHRISTMAS CARD FOR', W / 2, 460);
+
+    ctx.fillStyle = '#f6efe2';
+    ctx.font = '700 104px "Playfair Display", Georgia, serif';
+    ctx.fillText('Merry Christmas', W / 2, 590);
+
+    ctx.fillStyle = '#f5d184';
+    ctx.font = 'italic 600 72px "Playfair Display", Georgia, serif';
+    ctx.fillText(state.to || 'Everyone', W / 2, 690);
+
+    ctx.fillStyle = '#f6efe2';
+    ctx.font = '400 40px "Plus Jakarta Sans", sans-serif';
+    const lines = wrapCanvasText(ctx, getActiveMessage(), 640);
+    let y = 850;
+    for (const line of lines.slice(0, 9)) {
+      ctx.fillText(line, W / 2, y);
+      y += 60;
+    }
+
+    ctx.fillStyle = '#f6efe2';
+    ctx.font = '600 42px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(`From ${state.from || 'stairmoss (Adarsh)'}`, W / 2, Math.max(y + 80, 1280));
+
+    const cleanUrl = window.location.origin + window.location.pathname;
+    ctx.fillStyle = 'rgba(246, 239, 226, 0.78)';
+    ctx.font = '500 28px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('Create your own card on WishMass', W / 2, 1690);
+    ctx.fillStyle = '#f5d184';
+    ctx.font = '600 28px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.fillText(cleanUrl, W / 2, 1736);
+
+    return new Promise((resolve) => c.toBlob(resolve, 'image/png'));
+  }
+
+  function downloadBlob(blob, filename) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  }
+
   if ($('#p7-wa-btn')) {
-    $('#p7-wa-btn').addEventListener('click', () => {
-      const msg = `Merry Christmas, ${state.to}! Open your card: ${buildShareUrl()}`;
+    $('#p7-wa-btn').addEventListener('click', async () => {
+      const btn = $('#p7-wa-btn');
+      const shareUrl = buildShareUrl();
+      const msg = `Merry Christmas, ${state.to}! Open your WishMass card: ${shareUrl}`;
+      if (btn) btn.textContent = 'Preparing...';
+      try {
+        const blob = await renderWishCardBlob();
+        const file = blob ? new File([blob], 'wishmass-card.png', { type: 'image/png' }) : null;
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: `WishMass — Merry Christmas, ${state.to}!`,
+            text: msg
+          });
+          if (btn) {
+            btn.textContent = 'Shared!';
+            setTimeout(() => { btn.textContent = 'WhatsApp'; }, 1800);
+          }
+          return;
+        }
+      } catch (_) {}
+      if (btn) btn.textContent = 'WhatsApp';
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     });
   }
+
   function buildInstagramTemplateText() {
     const shareUrl = buildShareUrl();
     const cleanUrl = window.location.origin + window.location.pathname;
@@ -1791,40 +1917,50 @@
       '',
       `From ${fromName}`,
       '',
-      `Open your card: ${shareUrl}`,
+      `Open your WishMass card: ${shareUrl}`,
       `Create your own: ${cleanUrl}`
     ].join('\n');
   }
 
-  function shareInstagramStory() {
+  async function shareInstagramStory() {
     const btn = $('#p7-ig-btn');
+    const shareUrl = buildShareUrl();
     const templateText = buildInstagramTemplateText();
 
-    // Copy the ready-to-paste wish template + link to clipboard first
+    // Always copy template text + short link for Instagram Link sticker
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(templateText).catch(() => {});
-    } else {
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = templateText;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-      } catch (_) {}
     }
 
+    if (btn) btn.textContent = 'Preparing...';
+    const blob = await renderWishCardBlob();
+    const file = blob ? new File([blob], 'wishmass-story.png', { type: 'image/png' }) : null;
+
+    // Mobile NGL-style hand-off via native OS share sheet (includes Instagram Stories with photo!)
+    try {
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: `WishMass — Merry Christmas, ${state.to}!`,
+          text: `Open your WishMass card: ${shareUrl}`
+        });
+        if (btn) {
+          btn.textContent = 'Shared!';
+          setTimeout(() => { btn.textContent = 'Instagram'; }, 1800);
+        }
+        return;
+      }
+    } catch (_) {}
+
+    // Fallback: download photo + keep link/template copied + open Instagram
+    if (blob) downloadBlob(blob, 'wishmass-story.png');
     if (btn) {
-      btn.textContent = 'Copied! Opening...';
+      btn.textContent = 'Photo + Link!';
       setTimeout(() => { btn.textContent = 'Instagram'; }, 2400);
     }
 
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     if (isMobile) {
-      // Open Instagram app directly to Story camera; fall back to web if app doesn't open
       const fallbackTimer = setTimeout(() => {
         if (!document.hidden) {
           window.open('https://www.instagram.com/', '_blank', 'noopener,noreferrer');

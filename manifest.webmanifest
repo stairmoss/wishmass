@@ -1,0 +1,21 @@
+{
+  "name": "WishMass — Interactive Christmas Greeting Cards",
+  "short_name": "WishMass",
+  "description": "Create and share interactive Christmas greeting cards with a carol band, snow globe, and wax-sealed letter.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#a31820",
+  "theme_color": "#a31820",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
