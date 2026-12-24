@@ -1235,30 +1235,41 @@
     }
   }
 
-  function triggerSnowGlobeShake(dir = 1, power = 1, liftBonus = 0) {
+  function triggerSnowGlobeShake(dir = 1, power = 0.8, liftBonus = 0) {
     if (!sgAssembly) return;
-    const clampedP = Math.max(0.4, Math.min(2.2, power));
-    sgSwirl = Math.min(4.2, sgSwirl + clampedP * 1.45);
+    // Calibrated gentler shake scaling: small shakes feel calm, big shakes build a wide billowy storm
+    const clampedP = Math.max(0.25, Math.min(1.4, power));
+    sgSwirl = Math.min(2.2, sgSwirl + clampedP * 0.72);
     sgSwirlDir = dir >= 0 ? 1 : -1;
-    sgTiltVel += sgSwirlDir * clampedP * 2.8;
+    sgTiltVel += sgSwirlDir * clampedP * 1.65;
 
     if (sgArcs) {
       sgArcs.classList.add('visible');
       clearTimeout(sgArcTimer);
-      sgArcTimer = setTimeout(() => sgArcs.classList.remove('visible'), 950);
+      sgArcTimer = setTimeout(() => sgArcs.classList.remove('visible'), 850);
     }
 
-    if (clampedP > 0.7 && navigator.vibrate) {
-      navigator.vibrate(18);
+    if (clampedP > 0.75 && navigator.vibrate) {
+      navigator.vibrate(14);
     }
 
-    // Real inertia burst: un-settles every particle on the snow bank and flings them up & sideways!
+    const s = sgSize || 240;
+    const cx = s / 2;
+    const cy = s * 0.44;
+
+    // Wide omnidirectional dispersion: spreads particles evenly throughout the WHOLE globe (never shoved to one side!)
     for (const p of sgParticles) {
       p.settled = 0;
-      const weight = p.kind === 'sprig' ? 0.95 : p.kind === 'star' ? 1.15 : p.kind === 'flake' ? 1.3 : 1.45;
-      p.vx += (-sgSwirlDir * clampedP * 2.4 + (Math.random() - 0.5) * clampedP * 3.0) * weight;
-      p.vy -= (1.8 + Math.random() * 3.1 + liftBonus) * clampedP * weight;
-      p.vrot += (Math.random() - 0.5) * 0.16 * clampedP;
+      const weight = p.kind === 'sprig' ? 0.75 : p.kind === 'star' ? 0.85 : p.kind === 'flake' ? 0.95 : 1.0;
+      // Gentle random 360-degree spread + soft pull slightly inward away from the glass walls
+      const angle = Math.random() * Math.PI * 2;
+      const spreadSpd = (0.45 + Math.random() * 1.45) * clampedP * weight;
+      const toCenterX = (cx - p.x) / (s * 0.5);
+      const toCenterY = (cy - p.y) / (s * 0.5);
+
+      p.vx += (Math.cos(angle) * spreadSpd + toCenterX * 0.55 * clampedP - sgSwirlDir * 0.25 * clampedP) * weight;
+      p.vy += (Math.sin(angle) * spreadSpd * 0.75 - (0.75 + Math.random() * 1.25 + liftBonus * 0.5) * clampedP + toCenterY * 0.35 * clampedP) * weight;
+      p.vrot += (Math.random() - 0.5) * 0.1 * clampedP;
     }
   }
 
@@ -1266,7 +1277,7 @@
     let sgDrag = null;
     const startDrag = (x, y) => {
       sgDrag = { x, y };
-      triggerSnowGlobeShake(Math.random() > 0.5 ? 1 : -1, 1.1, 0.4);
+      triggerSnowGlobeShake(Math.random() > 0.5 ? 1 : -1, 0.72, 0.25);
       playChime('soft');
     };
     const moveDrag = (x, y) => {
@@ -1274,8 +1285,8 @@
       const dx = x - sgDrag.x;
       const dy = y - sgDrag.y;
       const dist = Math.hypot(dx, dy);
-      if (dist > 5) {
-        triggerSnowGlobeShake(dx >= 0 ? 1 : -1, Math.min(1.8, dist * 0.055), Math.abs(dy) * 0.04);
+      if (dist > 10) {
+        triggerSnowGlobeShake(dx >= 0 ? 1 : -1, Math.min(1.1, dist * 0.025), Math.abs(dy) * 0.02);
         sgDrag = { x, y };
       }
     };
@@ -1417,27 +1428,33 @@
       } else {
         p.settled = 0;
 
-        // Fluid vortex curl + gentle upward buoyancy lift during active shake
-        if (sgSwirl > 0.04) {
-          p.vx += (-dy / rad) * sgSwirl * sgSwirlDir * 0.115 * dt;
-          p.vy += ((dx / rad) * sgSwirl * sgSwirlDir * 0.085 - sgSwirl * 0.018) * dt;
+        // Soft billowy swirl with inward centering pull (keeps snow swirling through the CENTER, never glued to the glass wall!)
+        if (sgSwirl > 0.03) {
+          const ndxS = dx / rad;
+          const ndyS = dy / rad;
+          const swirlPower = sgSwirl * 0.036 * dt;
+          // Mild tangential drift + gentle inward restoring force proportional to distance from center
+          p.vx += (-ndyS * swirlPower * sgSwirlDir) - (ndxS * sgSwirl * 0.042 * dt);
+          p.vy += (ndxS * swirlPower * sgSwirlDir * 0.65) - (ndyS * sgSwirl * 0.032 * dt) - (sgSwirl * 0.012 * dt);
+          // Subtle micro-turbulence keeps flakes evenly spread out
+          p.vx += Math.sin(t * 0.0022 + p.phase * 3.1) * sgSwirl * 0.018 * dt;
         }
 
         // Gravity approaching natural Stokes terminal velocity
         p.vy += gravity;
-        if (sgSwirl < 0.28 && p.vy > terminalVy) {
+        if (sgSwirl < 0.25 && p.vy > terminalVy) {
           p.vy += (terminalVy - p.vy) * 0.1 * dt;
         }
 
-        // Viscous liquid drag + speed cap so big shakes swirl gracefully across the dome
-        const dragX = Math.pow(0.968, dt);
-        const dragY = Math.pow(0.976, dt);
+        // Viscous liquid drag + gentle speed cap so flakes always drift gracefully across the whole globe
+        const dragX = Math.pow(0.955, dt);
+        const dragY = Math.pow(0.968, dt);
         p.vx *= dragX;
         p.vy *= dragY;
         const spd = Math.hypot(p.vx, p.vy);
-        if (spd > 7.8) {
-          p.vx = (p.vx / spd) * 7.8;
-          p.vy = (p.vy / spd) * 7.8;
+        if (spd > 4.2) {
+          p.vx = (p.vx / spd) * 4.2;
+          p.vy = (p.vy / spd) * 4.2;
         }
         const flutter = Math.sin(t * swayFreq + p.phase) * swayAmp * dt;
         p.x += p.vx * dt + flutter;
@@ -1448,30 +1465,31 @@
         p.rot += p.vrot * dt;
 
         // Settle onto the curved snow bank when calm
-        if (p.y >= bankY && sgSwirl < 0.35 && p.vy > 0) {
+        if (p.y >= bankY && sgSwirl < 0.28 && p.vy > 0) {
           p.y = bankY;
           p.vx = 0;
           p.vy = 0;
-          p.settled = 42 + Math.random() * 75;
+          p.settled = 36 + Math.random() * 68;
         }
 
-        // Strict circular inner glass dome collision (slides smoothly along the curve, never sticks)
+        // Soft inner dome cushion: gently pushes snow back inward toward the middle instead of clinging to the sides!
         const ndx = p.x - cx;
         const ndy = p.y - cy;
         const dist = Math.hypot(ndx, ndy);
-        const maxR = rad - Math.max(6, p.r * 0.85);
+        const maxR = rad - Math.max(12, p.r * 1.4);
         if (dist > maxR && dist > 0.001) {
           const nx = ndx / dist;
           const ny = ndy / dist;
-          p.x = cx + nx * (maxR - 0.5);
-          p.y = cy + ny * (maxR - 0.5);
+          p.x = cx + nx * (maxR - 1);
+          p.y = cy + ny * (maxR - 1);
           const vn = p.vx * nx + p.vy * ny;
           if (vn > 0) {
-            p.vx -= 1.38 * vn * nx;
-            p.vy -= 1.38 * vn * ny;
-            p.vx *= 0.86;
-            p.vy *= 0.86;
+            p.vx -= 1.25 * vn * nx;
+            p.vy -= 1.25 * vn * ny;
           }
+          // Gentle inward rebound away from the glass wall
+          p.vx -= nx * 0.22 * dt;
+          p.vy -= ny * 0.14 * dt;
         }
       }
 
