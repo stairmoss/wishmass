@@ -38,9 +38,82 @@
     cozy: 'Cozy Box'
   };
 
-  // Safe URL parameter parser with graceful defaults
+  // Compact URL-safe short code mappings (zero backend, UTF-8 safe)
+  const TPL_TO_CODE = { wholesome: 'w', funny: 'f', short: 's', bestfriend: 'b', heartfelt: 'h', family: 'm' };
+  const CODE_TO_TPL = Object.fromEntries(Object.entries(TPL_TO_CODE).map(([k, v]) => [v, k]));
+  const TRK_TO_CODE = { jingle: 'j', silent: 's', wewish: 'w', cozy: 'c' };
+  const CODE_TO_TRK = Object.fromEntries(Object.entries(TRK_TO_CODE).map(([k, v]) => [v, k]));
+
+  function toBase64Url(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function fromBase64Url(b64u) {
+    const pad = b64u.length % 4 === 0 ? '' : '='.repeat(4 - (b64u.length % 4));
+    const bin = atob(b64u.replace(/-/g, '+').replace(/_/g, '/') + pad);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function encodeShortState(s) {
+    const to = (s.to || 'Friend').trim().slice(0, 40);
+    const from = (s.from || 'stairmoss (Adarsh)').trim().slice(0, 40);
+    const tpl = TPL_TO_CODE[s.tpl] || 'w';
+    const trk = TRK_TO_CODE[s.track] || 'j';
+    const msg = (s.msg || '').trim().slice(0, 500);
+    // Trim trailing defaults so common links stay ultra-short!
+    const arr = [to, from, tpl, trk, msg];
+    while (arr.length > 0) {
+      const last = arr[arr.length - 1];
+      if (
+        (arr.length === 5 && last === '') ||
+        (arr.length === 4 && last === 'j') ||
+        (arr.length === 3 && last === 'w') ||
+        (arr.length === 2 && last === 'stairmoss (Adarsh)') ||
+        (arr.length === 1 && last === 'Friend')
+      ) {
+        arr.pop();
+      } else {
+        break;
+      }
+    }
+    return arr.length ? toBase64Url(JSON.stringify(arr)) : '';
+  }
+
+  function decodeShortState(code) {
+    if (!code || typeof code !== 'string') return null;
+    try {
+      const parsed = JSON.parse(fromBase64Url(code.trim()));
+      if (!Array.isArray(parsed)) return null;
+      const clean = (v, fb, max) => (typeof v === 'string' && v.trim().length ? v.trim().slice(0, max) : fb);
+      const rawTpl = CODE_TO_TPL[parsed[2]] || parsed[2] || 'wholesome';
+      const rawTrk = CODE_TO_TRK[parsed[3]] || parsed[3] || 'jingle';
+      return {
+        to: clean(parsed[0], 'Friend', 40),
+        from: clean(parsed[1], 'stairmoss (Adarsh)', 40),
+        tpl: Object.prototype.hasOwnProperty.call(TEMPLATES, rawTpl) ? rawTpl : 'wholesome',
+        track: Object.prototype.hasOwnProperty.call(TRACK_LABELS, rawTrk) ? rawTrk : 'jingle',
+        msg: typeof parsed[4] === 'string' && parsed[4].trim().length ? parsed[4].trim().slice(0, 500) : ''
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  // Safe URL parameter parser: supports short hash (#code), ?c=code, and legacy ?to=&from=...
   function readParams() {
     const params = new URLSearchParams(window.location.search);
+    const hashCode = window.location.hash ? window.location.hash.slice(1) : '';
+    const shortCode = hashCode || params.get('c') || '';
+    if (shortCode) {
+      const decoded = decodeShortState(shortCode);
+      if (decoded) return decoded;
+    }
+
     const clean = (value, fallback, maxLen = 80) => {
       if (typeof value !== 'string') return fallback;
       const trimmed = value.trim().slice(0, maxLen);
@@ -91,18 +164,11 @@
   }
 
   function buildShareUrl() {
-    const params = new URLSearchParams();
-    params.set('to', state.to || 'Friend');
-    params.set('from', state.from || 'stairmoss (Adarsh)');
-    params.set('tpl', state.tpl);
-    params.set('track', state.track);
-    if (state.msg && state.msg.trim().length > 0) {
-      params.set('msg', state.msg.trim());
-    }
+    const code = encodeShortState(state);
     const base = window.location.origin !== 'null'
       ? `${window.location.origin}${window.location.pathname}`
       : window.location.href.split('?')[0].split('#')[0];
-    return `${base}?${params.toString()}`;
+    return code ? `${base}#${code}` : base;
   }
 
   function syncTextBindings() {
@@ -552,7 +618,6 @@
     // Stage 3: Animated "Happy Christmas" — play selected song (Jingle Bells by default)
     if (clamped === 3) {
       if (typeof resizeHappyCanvas === 'function') resizeHappyCanvas();
-      if (typeof resizeSgCanvases === 'function') resizeSgCanvases();
       if (typeof spawnHappyBurst === 'function') spawnHappyBurst();
       if (state.audioUnlocked && !state.isMuted) {
         playChime('open');
@@ -1131,8 +1196,10 @@
   function resizeSgCanvases() {
     if (!sgBackCanvas || !sgFrontCanvas) return;
     const dome = $('#sg-dome');
-    const rect = dome ? dome.getBoundingClientRect() : { width: 240 };
-    sgSize = Math.max(180, Math.round(rect.width || 240));
+    const rect = dome ? dome.getBoundingClientRect() : null;
+    const measured = rect && rect.width > 40 ? Math.round(rect.width) : 240;
+    const oldSize = sgSize || 240;
+    sgSize = measured;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     for (const c of [sgBackCanvas, sgFrontCanvas]) {
       c.width = sgSize * dpr;
@@ -1140,6 +1207,14 @@
     }
     sgBackCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     sgFrontCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // Rescale particle coordinates smoothly if dome size changed
+    if (oldSize > 0 && Math.abs(sgSize - oldSize) > 2) {
+      const ratio = sgSize / oldSize;
+      for (const p of sgParticles) {
+        p.x *= ratio;
+        p.y *= ratio;
+      }
+    }
   }
 
   function triggerSnowGlobeShake(dir = 1, power = 1, liftBonus = 0) {
@@ -1171,22 +1246,42 @@
 
   if (sgAssembly) {
     let sgDrag = null;
-    sgAssembly.addEventListener('pointerdown', (e) => {
-      sgDrag = { x: e.clientX, y: e.clientY };
-      try { sgAssembly.setPointerCapture(e.pointerId); } catch (_) {}
-      triggerSnowGlobeShake(Math.random() > 0.5 ? 1 : -1, 0.9);
+    const startDrag = (x, y) => {
+      sgDrag = { x, y };
+      triggerSnowGlobeShake(Math.random() > 0.5 ? 1 : -1, 1.1, 0.4);
       playChime('soft');
-    });
-    sgAssembly.addEventListener('pointermove', (e) => {
+    };
+    const moveDrag = (x, y) => {
       if (!sgDrag) return;
-      const dx = e.clientX - sgDrag.x;
-      if (Math.abs(dx) > 6) {
-        triggerSnowGlobeShake(dx >= 0 ? 1 : -1, Math.min(1.4, Math.abs(dx) * 0.04));
-        sgDrag = { x: e.clientX, y: e.clientY };
+      const dx = x - sgDrag.x;
+      const dy = y - sgDrag.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > 5) {
+        triggerSnowGlobeShake(dx >= 0 ? 1 : -1, Math.min(1.8, dist * 0.055), Math.abs(dy) * 0.04);
+        sgDrag = { x, y };
       }
+    };
+    sgAssembly.addEventListener('pointerdown', (e) => {
+      try { sgAssembly.setPointerCapture(e.pointerId); } catch (_) {}
+      startDrag(e.clientX, e.clientY);
     });
+    sgAssembly.addEventListener('pointermove', (e) => moveDrag(e.clientX, e.clientY));
     sgAssembly.addEventListener('pointerup', () => { sgDrag = null; });
     sgAssembly.addEventListener('pointercancel', () => { sgDrag = null; });
+    // Explicit touch fallback for older Android WebViews / in-app browsers
+    sgAssembly.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches[0]) startDrag(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    sgAssembly.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches[0]) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    sgAssembly.addEventListener('touchend', () => { sgDrag = null; }, { passive: true });
+  }
+  if ($('#sg-cue')) {
+    $('#sg-cue').addEventListener('click', () => {
+      triggerSnowGlobeShake(Math.random() > 0.5 ? 1 : -1, 1.35, 0.6);
+      playChime('soft');
+    });
   }
 
   function drawStar5(ctx, r) {
@@ -1237,7 +1332,15 @@
       lastSgTime = t;
       return;
     }
-    if (sgBackCanvas.width < 10) resizeSgCanvases();
+    const dome = $('#sg-dome');
+    if (dome) {
+      const wNow = Math.round(dome.getBoundingClientRect().width);
+      if (wNow > 40 && (Math.abs(wNow - sgSize) > 2 || sgBackCanvas.width < 10)) {
+        resizeSgCanvases();
+      }
+    } else if (sgBackCanvas.width < 10) {
+      resizeSgCanvases();
+    }
 
     // Normalized delta time so 60Hz, 90Hz & 120Hz displays run identical physics!
     const rawDt = lastSgTime ? (t - lastSgTime) / 16.67 : 1;

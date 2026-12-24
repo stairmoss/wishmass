@@ -2942,6 +2942,7 @@ button {
 
 .sg-assembly {
   position: relative;
+  z-index: 7;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3028,6 +3029,8 @@ button {
   font-size: 0.88rem;
   color: rgba(246, 239, 226, 0.88);
   margin-top: 2px;
+  cursor: pointer;
+  user-select: none;
 }
 
 .sg-perm-btn {
