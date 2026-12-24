@@ -182,7 +182,8 @@ button {
 }
 
 .stage-frame.stage-7-hud .dot {
-  background: #ffffff;
+  background: #ffffff !important;
+  opacity: 1 !important;
 }
 
 .hud-audio-btn:active {
@@ -2325,6 +2326,18 @@ button {
   }
 }
 
+.carol-wide-bg {
+  display: none;
+}
+
+.p7-row-2 {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+
 /* =========================================
    STAGE 2: FULL-SCREEN CAROL TEAM DANCE + FIREWORKS
    ========================================= */
@@ -2359,6 +2372,17 @@ button {
   height: 100%;
   z-index: 1;
   display: block;
+  transition: transform 0.11s ease-out;
+}
+
+.stage-carol.beat-hit .carol-scene-svg {
+  transform: scale(1.012);
+}
+
+@media (min-width: 900px) {
+  .stage-carol.beat-hit .carol-scene-svg {
+    transform: translateX(-50%) scale(1.012);
+  }
 }
 
 .carol-palm-l {
@@ -3774,6 +3798,522 @@ button {
   color: rgba(246, 239, 226, 0.78);
   text-decoration: none;
 }
+
+/* =========================================
+   FULL WIDESCREEN DESKTOP EXPERIENCE (>= 900px)
+   Expansive, seamless edge-to-edge layouts guaranteed to fit 1280x720, 1366x768, 1280x800, 1920x1080
+   ========================================= */
+@media (min-width: 900px) {
+  .app-shell {
+    padding: 0;
+  }
+
+  .stage-frame {
+    width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  .stage {
+    padding: 58px clamp(32px, 5vw, 80px) 24px;
+    overflow: hidden;
+  }
+
+  .stage-hud {
+    padding: 16px 28px 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+  }
+
+  .progress-dots {
+    max-width: 640px;
+    gap: 8px;
+  }
+
+  .dot {
+    height: 4px;
+  }
+
+  .hud-right {
+    position: absolute;
+    right: 28px;
+    top: 12px;
+  }
+
+  .hud-audio-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  /* Generous editorial ASCII rose borders framing wide monitors */
+  .sg-ascii {
+    width: clamp(76px, 7.5vw, 120px);
+    height: 82%;
+    opacity: 0.92;
+  }
+
+  /* STAGE 1: Widescreen 2-column Hero (fits 720px height cleanly!) */
+  .p1c-inner {
+    max-width: 920px;
+    display: grid;
+    grid-template-columns: minmax(250px, 340px) minmax(340px, 460px);
+    grid-template-areas:
+      "bubble copy"
+      "hero   copy"
+      "hero   cta";
+    column-gap: clamp(32px, 5vw, 72px);
+    row-gap: 8px;
+    align-items: center;
+    justify-items: center;
+    height: auto;
+    max-height: 100%;
+    text-align: left;
+  }
+
+  .p1c-bubble {
+    grid-area: bubble;
+    max-width: 284px;
+    font-size: 0.94rem;
+    padding: 12px 20px;
+    align-self: end;
+  }
+
+  .p1c-santa-wrap {
+    grid-area: hero;
+    width: min(290px, 38dvh);
+    align-self: start;
+  }
+
+  .p1c-copy {
+    grid-area: copy;
+    align-items: flex-start;
+    justify-self: start;
+    align-self: end;
+    gap: 10px;
+    padding-bottom: 6px;
+  }
+
+  .p1c-title {
+    font-size: clamp(2.45rem, 4.2vw, 3.85rem);
+    line-height: 1.05;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .p1c-from {
+    font-size: 1.22rem;
+  }
+
+  .p1c-sub {
+    font-size: 0.96rem;
+  }
+
+  .p1c-open-btn {
+    grid-area: cta;
+    justify-self: start;
+    align-self: start;
+    min-width: 220px;
+    min-height: 50px;
+    font-size: 1.04rem;
+    margin-top: 6px;
+  }
+
+  /* STAGE 2: TRUE FULL-BLEED SEAMLESS WIDESCREEN CAROL STAGE */
+  .stage-carol {
+    padding: 0;
+    background: linear-gradient(180deg, #07111e 0%, #14263b 48%, #293647 78%, #3c3734 100%);
+  }
+
+  .carol-wide-bg {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .carol-wide-hills {
+    position: absolute;
+    left: -4%;
+    right: -4%;
+    bottom: 39.2%;
+    height: 22%;
+    background:
+      radial-gradient(ellipse 30% 72% at 10% 100%, #12312e 0%, #12312e 70%, transparent 72%),
+      radial-gradient(ellipse 26% 84% at 24% 100%, #173e38 0%, #173e38 70%, transparent 72%),
+      radial-gradient(ellipse 28% 80% at 76% 100%, #153835 0%, #153835 70%, transparent 72%),
+      radial-gradient(ellipse 32% 88% at 91% 100%, #102a29 0%, #102a29 70%, transparent 72%);
+  }
+
+  .carol-wide-yard {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 39.4%;
+    background: linear-gradient(180deg, #6d533d 0%, #84674f 35%, #5a4332 100%);
+    border-top: 2px solid #2c1d14;
+  }
+
+  /* Explicit 9:16 width dead-centered + transparent sky rect = ZERO seam, ZERO crop, Santa dead-center! */
+  .carol-scene-svg {
+    z-index: 1;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    right: auto;
+    height: 100%;
+    width: 56.25dvh;
+    max-width: 100%;
+    transform: translateX(-50%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  }
+
+  .carol-scene-svg > rect:first-of-type {
+    opacity: 0;
+  }
+
+  #carol-fw-canvas {
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+  }
+
+  .reel-next-btn {
+    bottom: 24px;
+    min-width: 170px;
+    min-height: 46px;
+    font-size: 0.98rem;
+  }
+
+  /* STAGE 3: Widescreen 2-column Tree Showcase (fits 720px height cleanly!) */
+  .p3m-inner {
+    max-width: 920px;
+    display: grid;
+    grid-template-columns: minmax(260px, 380px) minmax(320px, 440px);
+    grid-template-areas:
+      "hero title"
+      "hero wish"
+      "hero cta";
+    column-gap: clamp(36px, 5vw, 76px);
+    row-gap: 14px;
+    align-items: center;
+    height: auto;
+    max-height: 100%;
+    text-align: left;
+  }
+
+  .p3m-tree-wrap {
+    grid-area: hero;
+    width: min(336px, 48dvh);
+    justify-self: center;
+  }
+
+  .p3m-title {
+    grid-area: title;
+    align-self: end;
+    justify-self: start;
+    text-align: left;
+    font-size: clamp(2.7rem, 4.6vw, 4.2rem);
+  }
+
+  .p3m-wish {
+    grid-area: wish;
+    justify-self: start;
+    text-align: left;
+    font-size: 1.12rem;
+    line-height: 1.48;
+    max-width: 390px;
+  }
+
+  .p3m-inner .sg-next-btn {
+    grid-area: cta;
+    justify-self: start;
+    align-self: start;
+    min-width: 210px;
+    min-height: 50px;
+    font-size: 1.02rem;
+  }
+
+  /* STAGE 4: TRUE FULL-VIEWPORT EXPANDED HISTORY REEL (zero cropping, full-bleed atmospheric backdrop!) */
+  .stage-history-reel {
+    padding: 0;
+    background: linear-gradient(180deg, #050b18 0%, #13233f 50%, #28354f 82%, #483b4a 100%);
+    transition: background 1s ease;
+  }
+
+  .stage-history-reel[data-scene="0"] {
+    background: linear-gradient(180deg, #050b18 0%, #13233f 48%, #28354f 80%, #483b4a 100%);
+  }
+
+  .stage-history-reel[data-scene="1"] {
+    background: linear-gradient(180deg, #1a0912 0%, #451526 52%, #7c2836 86%, #3a252d 100%);
+  }
+
+  .stage-history-reel[data-scene="2"] {
+    background: radial-gradient(circle at 50% 45%, #662e1e 0%, #2c1418 55%, #1b0e12 100%);
+  }
+
+  .stage-history-reel[data-scene="3"] {
+    background: linear-gradient(180deg, #0b1826 0%, #1e364c 56%, #3c5266 86%, #0d1621 100%);
+  }
+
+  .reel-scene {
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    right: auto;
+    width: 56.25dvh;
+    height: 100%;
+    max-width: 100%;
+    transform: translateX(-50%) scale(1);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  }
+
+  .reel-scene.active {
+    transform: translateX(-50%) scale(1.02);
+  }
+
+  .reel-subtitle-stage {
+    bottom: 86px;
+  }
+
+  .reel-type-text {
+    max-width: 720px;
+    font-size: clamp(1.45rem, 2.3vw, 2.05rem);
+    line-height: 1.42;
+  }
+
+  /* STAGE 5: Widescreen 2-column Interactive Snow Globe (fits 720px height cleanly!) */
+  .sg-inner {
+    max-width: 920px;
+    display: grid;
+    grid-template-columns: minmax(280px, 390px) minmax(320px, 440px);
+    grid-template-areas:
+      "hero title"
+      "hero cue"
+      "hero cta";
+    column-gap: clamp(32px, 5vw, 76px);
+    row-gap: 14px;
+    align-items: center;
+    height: auto;
+    max-height: 100%;
+    text-align: left;
+  }
+
+  .sg-perm-btn {
+    display: none !important;
+  }
+
+  .sg-hero-wrap {
+    grid-area: hero;
+    width: min(336px, 50dvh);
+    height: min(368px, 55dvh);
+    justify-self: center;
+  }
+
+  .sg-dome {
+    width: min(296px, 43dvh);
+    height: min(296px, 43dvh);
+  }
+
+  .sg-base {
+    width: min(226px, 33dvh);
+    margin-top: -20px;
+  }
+
+  .sg-base-body {
+    height: 40px;
+  }
+
+  .sg-title {
+    grid-area: title;
+    align-self: end;
+    justify-self: start;
+    text-align: left;
+    font-size: clamp(2.35rem, 3.8vw, 3.45rem);
+  }
+
+  .sg-cue {
+    grid-area: cue;
+    justify-self: start;
+    font-size: 1rem;
+  }
+
+  .sg-perm-btn {
+    grid-area: perm;
+    justify-self: start;
+  }
+
+  .sg-inner .sg-next-btn {
+    grid-area: cta;
+    justify-self: start;
+    align-self: start;
+    min-width: 210px;
+    min-height: 50px;
+    font-size: 1.02rem;
+  }
+
+  /* STAGE 6: Spacious Centered Stationery Showcase (fits 720px height cleanly!) */
+  .p6-inner {
+    max-width: 560px;
+    height: auto;
+    max-height: 100%;
+    gap: 16px;
+  }
+
+  .p6-assembly {
+    width: 372px;
+    height: 224px;
+  }
+
+  .p6-assembly.opened {
+    height: min(410px, 56dvh);
+  }
+
+  .p6-envelope {
+    height: 218px;
+  }
+
+  .p6-env-addressee {
+    font-size: 2.3rem;
+    bottom: 24px;
+  }
+
+  .p6-wax-seal {
+    width: 54px;
+    height: 54px;
+  }
+
+  .p6-letter-paper {
+    height: min(312px, 42dvh);
+    padding: 20px 22px 18px;
+  }
+
+  .p6-assembly.opened .p6-letter-paper {
+    transform: translateX(-50%) translateY(-92px) scale(1);
+  }
+
+  .p6-letter-paper .letter-salutation {
+    font-size: 1.06rem;
+  }
+
+  .p6-letter-paper .letter-body {
+    font-size: 0.96rem;
+    line-height: 1.5;
+  }
+
+  .p6-letter-paper .letter-signoff {
+    font-size: 0.96rem;
+  }
+
+  .p6-ascii-halo {
+    font-size: 11px;
+  }
+
+  .p6-tap-cue {
+    font-size: 0.94rem;
+  }
+
+  .p6-next-btn {
+    min-width: 204px;
+    min-height: 48px;
+    font-size: 1rem;
+  }
+
+  /* STAGE 7: Compact Widescreen 2-column Create Your Own + Credits (ZERO clipping on 1280x720!) */
+  .stage-p7 {
+    padding: 0;
+  }
+
+  .p7-sticky-mask {
+    height: 56px;
+  }
+
+  .p7-ascii {
+    width: clamp(68px, 6.8vw, 108px);
+    height: calc(100% - 56px);
+  }
+
+  .p7-scroll-wrap {
+    display: grid;
+    grid-template-columns: minmax(340px, 410px) minmax(300px, 360px);
+    column-gap: clamp(36px, 5vw, 80px);
+    align-items: center;
+    justify-content: center;
+    align-content: center;
+    padding: 60px clamp(88px, 9vw, 144px) 24px;
+    overflow-y: auto;
+  }
+
+  .p7-section {
+    max-width: 100%;
+    margin: 0;
+    gap: 10px;
+  }
+
+  .p7-form-stack {
+    gap: 8px;
+  }
+
+  .p7-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .p7-credits {
+    padding: 0;
+    gap: 12px;
+  }
+
+  .p7-title {
+    font-size: clamp(1.85rem, 2.7vw, 2.35rem);
+    margin-bottom: 0;
+  }
+
+  .p7-field > span {
+    font-size: 0.8rem;
+  }
+
+  .p7-field input,
+  .p7-field select,
+  .p7-field textarea {
+    padding: 8px 12px;
+    font-size: 0.88rem;
+  }
+
+  .p7-field textarea {
+    min-height: 70px;
+  }
+
+  .p7-cta-stack {
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .p7-btn-outline,
+  .p7-btn-green {
+    min-height: 44px;
+    font-size: 0.94rem;
+  }
+
+  /* Hide mobile scroll-down/back-to-form cues when both columns sit side by side */
+  #p7-scroll-down,
+  #p7-scroll-up,
+  #p7-form > .p7-divider,
+  #p7-credits > .p7-divider:first-of-type {
+    display: none;
+  }
+}
+
 
 /* Reduced motion support while keeping interactive feedback instant */
 @media (prefers-reduced-motion: reduce) {
