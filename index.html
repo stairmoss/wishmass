@@ -1,0 +1,2147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2d0a13">
+  <title>A Christmas Greeting</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23c41e3a'/><path d='M32 10l3 7.5L43 20l-8 2.5L32 30l-3-7.5L21 20l8-2.5z' fill='%23f5c16c'/><path d='M32 27l12 16h-6l9 12H17l9-12h-6z' fill='%23ffffff' stroke='%23f5c16c' stroke-width='1.5' stroke-linejoin='round'/></svg>">
+  <meta name="description" content="An interactive, shareable Christmas card with snow, music, and a letter just for you.">
+  <meta property="og:title" content="A Christmas Greeting for You">
+  <meta property="og:description" content="Tap to open your Christmas card, shake the snowglobe, and read your note.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Shared reusable storybook botanical cluster symbol -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <symbol id="corner-floral-svg" viewBox="0 0 180 180">
+        <!-- Feathery sage pine sprigs fanning along top & left -->
+        <g stroke="#5e7c66" stroke-linecap="round" fill="none">
+          <!-- Top pine branch -->
+          <path d="M36 22 Q86 14 148 16" stroke-width="2" stroke="#4b6853"/>
+          <path d="M62 18 L54 5 M62 18 L72 6 M76 16 L70 3 M76 16 L86 5 M90 15 L84 2 M90 15 L100 4 M104 15 L99 3 M104 15 L114 4 M118 15 L114 4 M118 15 L128 5 M132 15 L128 6 M132 15 L142 8 M146 16 L156 12" stroke-width="1.6"/>
+          <path d="M68 18 L60 30 M82 17 L76 30 M96 16 L91 29 M110 16 L106 28 M124 16 L121 27 M138 16 L136 25" stroke-width="1.5"/>
+          <!-- Left pine branch -->
+          <path d="M22 36 Q14 88 18 150" stroke-width="2" stroke="#4b6853"/>
+          <path d="M18 62 L5 54 M18 62 L6 72 M16 76 L3 70 M16 76 L5 86 M15 90 L2 84 M15 90 L4 100 M15 104 L3 99 M15 104 L4 114 M16 118 L4 114 M16 118 L6 128 M17 132 L8 128 M17 132 L10 142 M18 146 L14 158" stroke-width="1.6"/>
+          <path d="M18 68 L30 60 M17 82 L30 76 M16 96 L29 91 M16 110 L28 106 M17 124 L27 121 M17 138 L25 136" stroke-width="1.5"/>
+          <!-- Diagonal soft pine sprig -->
+          <path d="M36 38 Q64 62 84 82" stroke-width="1.7" stroke="#6c8a73"/>
+          <path d="M52 52 L44 64 M62 62 L54 74 M72 72 L64 82 M52 52 L64 44 M62 62 L74 54 M72 72 L82 64" stroke-width="1.35" stroke="#75947d"/>
+        </g>
+
+        <!-- Deep evergreen holly leaves -->
+        <g stroke="#2d4c3b" stroke-width="1" stroke-linejoin="round">
+          <path d="M46 42 C56 34, 70 30, 82 32 C76 40, 74 48, 76 54 C64 52, 54 48, 46 42 Z" fill="#3e6650"/>
+          <path d="M42 48 C34 58, 30 72, 32 84 C40 78, 48 76, 54 78 C52 66, 48 56, 42 48 Z" fill="#3e6650"/>
+          <path d="M22 44 C12 40, 4 30, 6 18 C14 22, 22 24, 30 22 C28 32, 26 38, 22 44 Z" fill="#4f7760"/>
+          <path d="M52 24 C60 12, 74 6, 86 10 C78 18, 74 24, 72 30 C64 28, 58 26, 52 24 Z" fill="#4a705a"/>
+          <path d="M24 56 C12 64, 6 78, 10 90 C18 82, 24 78, 30 76 C28 68, 26 62, 24 56 Z" fill="#4a705a"/>
+        </g>
+        <!-- Leaf veins -->
+        <g stroke="#6c947c" stroke-width="0.9" fill="none" stroke-linecap="round">
+          <path d="M48 42 L76 34"/>
+          <path d="M42 50 L34 78"/>
+          <path d="M54 24 L80 12"/>
+          <path d="M24 58 L12 84"/>
+        </g>
+
+        <!-- Red berry clusters -->
+        <g stroke="#6e1920" stroke-width="0.8" fill="none">
+          <path d="M72 44 Q88 48 96 42"/>
+          <path d="M46 72 Q48 88 42 98"/>
+        </g>
+        <g>
+          <circle cx="88" cy="40" r="4.2" fill="#a8262b"/>
+          <circle cx="96" cy="46" r="3.8" fill="#921d23"/>
+          <circle cx="90" cy="52" r="3.4" fill="#b8343a"/>
+          <circle cx="102" cy="39" r="3.1" fill="#a8262b"/>
+          <circle cx="40" cy="88" r="4.2" fill="#a8262b"/>
+          <circle cx="48" cy="94" r="3.8" fill="#921d23"/>
+          <circle cx="42" cy="100" r="3.3" fill="#b8343a"/>
+          <circle cx="52" cy="84" r="3" fill="#a8262b"/>
+          <circle cx="62" cy="58" r="3.3" fill="#a8262b"/>
+          <circle cx="86.8" cy="38.8" r="1.1" fill="#e5a0a2"/>
+          <circle cx="38.8" cy="86.8" r="1.1" fill="#e5a0a2"/>
+        </g>
+
+        <!-- Cream flanking blossom (top) -->
+        <g transform="translate(86, 22)">
+          <circle cx="0" cy="-9" r="7.5" fill="#f3e8d6" stroke="#c9b497" stroke-width="0.8"/>
+          <circle cx="8.5" cy="-2.8" r="7.5" fill="#efe2cc" stroke="#c9b497" stroke-width="0.8"/>
+          <circle cx="5.2" cy="7.2" r="7.5" fill="#f6ede0" stroke="#c9b497" stroke-width="0.8"/>
+          <circle cx="-5.2" cy="7.2" r="7.5" fill="#efe2cc" stroke="#c9b497" stroke-width="0.8"/>
+          <circle cx="-8.5" cy="-2.8" r="7.5" fill="#f3e8d6" stroke="#c9b497" stroke-width="0.8"/>
+          <circle cx="0" cy="0" r="5" fill="#faf4ea"/>
+          <circle cx="-2" cy="-1" r="1.1" fill="#b88d3a"/>
+          <circle cx="2" cy="-1.5" r="1.1" fill="#b88d3a"/>
+          <circle cx="0.5" cy="1.8" r="1.2" fill="#a07428"/>
+        </g>
+
+        <!-- Cream flanking blossom (left) -->
+        <g transform="translate(22, 86)">
+          <circle cx="0" cy="-9" r="7.5" fill="#f3e8d6" stroke="#c9b497" stroke-width="0.8"/>
+          <circle cx="8.5" cy="-2.8" r="7.5" fill="#efe2cc" stroke="#c9b497" stroke-width="0.8"/>
+          <circle cx="5.2" cy="7.2" r="7.5" fill="#f6ede0" stroke="#c9b497" stroke-width="0.8"/>
+          <circle cx="-5.2" cy="7.2" r="7.5" fill="#efe2cc" stroke="#c9b497" stroke-width="0.8"/>
+          <circle cx="-8.5" cy="-2.8" r="7.5" fill="#f3e8d6" stroke="#c9b497" stroke-width="0.8"/>
+          <circle cx="0" cy="0" r="5" fill="#faf4ea"/>
+          <circle cx="-1.8" cy="-1" r="1.1" fill="#b88d3a"/>
+          <circle cx="1.8" cy="-1.2" r="1.1" fill="#b88d3a"/>
+          <circle cx="0" cy="2" r="1.2" fill="#a07428"/>
+        </g>
+
+        <!-- Hero Dusty-Rose Cabbage Rose -->
+        <g transform="translate(40, 40)">
+          <!-- Outer shadow petals -->
+          <path d="M-24 -6 C-26 -24, -6 -28, 6 -22 C20 -26, 28 -10, 22 4 C26 18, 12 28, -2 22 C-16 26, -28 14, -24 -6 Z" fill="#9c3740" stroke="#6f1f27" stroke-width="1"/>
+          <!-- Mid petals -->
+          <circle cx="-8" cy="-6" r="12" fill="#b84a52" stroke="#8a2c35" stroke-width="0.8"/>
+          <circle cx="9" cy="-5" r="11.5" fill="#c2565e" stroke="#8a2c35" stroke-width="0.8"/>
+          <circle cx="8" cy="9" r="11" fill="#b3444c" stroke="#8a2c35" stroke-width="0.8"/>
+          <circle cx="-7" cy="9" r="11" fill="#bd4e56" stroke="#8a2c35" stroke-width="0.8"/>
+          <!-- Inner rosebud swirl -->
+          <path d="M-10 -2 C-10 -12, 8 -14, 10 -2 C12 8, -4 14, -8 4 C-10 -4, 4 -8, 6 0 C7 5, -2 7, -3 2 C-4 -1, 1 -3, 2 0" fill="#d47278" stroke="#7d232b" stroke-width="1.3" stroke-linecap="round"/>
+          <circle cx="0" cy="0" r="2.2" fill="#7d232b"/>
+        </g>
+
+        <!-- Small delicate ivory buds -->
+        <circle cx="116" cy="24" r="4" fill="#f3e8d6" stroke="#c9b497" stroke-width="0.8"/>
+        <circle cx="123" cy="28" r="2.8" fill="#efe2cc" stroke="#c9b497" stroke-width="0.7"/>
+        <circle cx="24" cy="116" r="4" fill="#f3e8d6" stroke="#c9b497" stroke-width="0.8"/>
+        <circle cx="28" cy="123" r="2.8" fill="#efe2cc" stroke="#c9b497" stroke-width="0.7"/>
+      </symbol>
+
+      <!-- Page 2: Cream Rose + Holly + Berry Bottom Corner Cluster -->
+      <symbol id="p2-cream-corner" viewBox="0 0 180 150">
+        <!-- Feathery pine sprigs -->
+        <g stroke="#4f745c" stroke-linecap="round" fill="none">
+          <path d="M18 134 Q10 82 14 28" stroke-width="2"/>
+          <path d="M14 102 L4 94 M14 102 L26 92 M14 84 L3 76 M14 84 L26 74 M14 66 L5 58 M14 66 L26 56 M14 48 L6 42 M14 48 L24 40" stroke-width="1.5"/>
+          <path d="M36 138 Q84 142 136 132" stroke-width="2"/>
+          <path d="M68 140 L62 126 M68 140 L78 128 M92 138 L86 124 M92 138 L104 126 M114 136 L110 124 M114 136 L126 126" stroke-width="1.5"/>
+        </g>
+        <!-- Dark holly leaves -->
+        <g fill="#2e5640" stroke="#1b3a29" stroke-width="1" stroke-linejoin="round">
+          <path d="M32 114 C16 106, 8 90, 14 74 C24 82, 32 88, 42 90 C38 100, 36 108, 32 114 Z"/>
+          <path d="M46 108 C54 90, 70 80, 86 82 C78 94, 74 102, 74 112 C62 112, 52 110, 46 108 Z"/>
+          <path d="M64 124 C78 112, 96 108, 114 114 C102 122, 96 128, 92 136 C80 132, 72 128, 64 124 Z"/>
+          <path d="M22 126 C10 128, 2 136, 4 146 C14 142, 22 140, 30 142 C28 134, 26 130, 22 126 Z"/>
+        </g>
+        <!-- Crimson berries -->
+        <g>
+          <circle cx="48" cy="78" r="4" fill="#b4282d"/>
+          <circle cx="56" cy="72" r="3.4" fill="#921d23"/>
+          <circle cx="58" cy="82" r="3.2" fill="#c93a3e"/>
+          <circle cx="102" cy="96" r="3.8" fill="#b4282d"/>
+          <circle cx="110" cy="102" r="3.4" fill="#921d23"/>
+          <circle cx="104" cy="108" r="3" fill="#c93a3e"/>
+          <circle cx="46.8" cy="76.8" r="1" fill="#f0b0b2"/>
+          <circle cx="100.8" cy="94.8" r="1" fill="#f0b0b2"/>
+        </g>
+        <!-- Large ivory/cream rose -->
+        <g transform="translate(46, 114)">
+          <path d="M-24 -6 C-26 -24, -6 -28, 6 -22 C20 -26, 28 -10, 22 4 C26 18, 12 28, -2 22 C-16 26, -28 14, -24 -6 Z" fill="#efe2ce" stroke="#c7b296" stroke-width="1"/>
+          <circle cx="-8" cy="-6" r="12" fill="#f6ede0" stroke="#cdb99d" stroke-width="0.8"/>
+          <circle cx="9" cy="-5" r="11.5" fill="#faf4ea" stroke="#cdb99d" stroke-width="0.8"/>
+          <circle cx="7" cy="9" r="11" fill="#efe2ce" stroke="#cdb99d" stroke-width="0.8"/>
+          <circle cx="-7" cy="9" r="11" fill="#f6ede0" stroke="#cdb99d" stroke-width="0.8"/>
+          <path d="M-9 -2 C-9 -11, 8 -12, 9 -2 C10 8, -3 12, -7 4 C-8 -3, 3 -7, 5 0 C6 4, -2 6, -3 2" fill="#fdfaf5" stroke="#c7b296" stroke-width="1.2" stroke-linecap="round"/>
+          <circle cx="0" cy="0" r="2" fill="#b88d3a"/>
+        </g>
+        <!-- Flanking smaller cream rosebuds -->
+        <g transform="translate(22, 82) scale(0.55)">
+          <circle r="14" fill="#f6ede0" stroke="#c7b296" stroke-width="1.3"/>
+          <path d="M-6 -2 C-6 -9, 6 -9, 6 -2 C6 5, -3 8, -5 2" fill="#fdfaf5" stroke="#b8a182" stroke-width="1.3" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(88, 118) scale(0.58)">
+          <circle r="14" fill="#f6ede0" stroke="#c7b296" stroke-width="1.3"/>
+          <path d="M-6 -2 C-6 -9, 6 -9, 6 -2 C6 5, -3 8, -5 2" fill="#fdfaf5" stroke="#b8a182" stroke-width="1.3" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(126, 128) scale(0.42)">
+          <circle r="12" fill="#faf4ea" stroke="#c7b296" stroke-width="1.6"/>
+          <path d="M-5 -2 C-5 -7, 5 -7, 5 -2" fill="none" stroke="#b8a182" stroke-width="1.5"/>
+        </g>
+      </symbol>
+
+      <!-- Page 2: Upper-Side Pine + Ivory Rosebud Sprig -->
+      <symbol id="p2-side-sprig" viewBox="0 0 80 140">
+        <g stroke="#567b62" stroke-linecap="round" fill="none">
+          <path d="M8 10 Q24 58 14 128" stroke-width="2"/>
+          <path d="M12 42 L28 32 M16 58 L34 50 M18 74 L36 68 M18 90 L34 86 M16 106 L30 104" stroke-width="1.5"/>
+          <path d="M12 48 L2 42 M16 66 L4 62 M18 82 L6 80 M16 98 L6 98" stroke-width="1.4"/>
+        </g>
+        <g fill="#2e5640" stroke="#1b3a29" stroke-width="0.9">
+          <path d="M14 54 C24 44, 38 42, 46 48 C38 56, 32 62, 26 68 C22 62, 18 58, 14 54 Z"/>
+          <path d="M14 82 C22 72, 34 72, 40 80 C32 86, 26 90, 20 96 C18 90, 16 86, 14 82 Z"/>
+        </g>
+        <circle cx="24" cy="70" r="3.6" fill="#b4282d"/>
+        <circle cx="31" cy="75" r="3.1" fill="#921d23"/>
+        <circle cx="22" cy="78" r="2.8" fill="#c93a3e"/>
+        <g transform="translate(18, 28) scale(0.65)">
+          <circle r="13" fill="#f6ede0" stroke="#c7b296" stroke-width="1.2"/>
+          <path d="M-5 -1 C-5 -7, 5 -7, 5 -1" fill="#fdfaf5" stroke="#b8a182" stroke-width="1.2"/>
+        </g>
+        <g transform="translate(40, 44) scale(0.45)">
+          <circle r="12" fill="#faf4ea" stroke="#c7b296" stroke-width="1.5"/>
+        </g>
+      </symbol>
+
+      <!-- Page 3: Fuller Dusty-Red + Cream Rose Bottom Corner Cluster -->
+      <symbol id="p3-red-corner" viewBox="0 0 185 155">
+        <g stroke="#4f745c" stroke-linecap="round" fill="none">
+          <path d="M18 138 Q12 84 16 28" stroke-width="2"/>
+          <path d="M15 108 L4 98 M15 108 L26 98 M14 88 L3 80 M14 88 L26 78 M14 68 L5 60 M14 68 L26 58 M15 48 L6 42 M15 48 L26 40" stroke-width="1.5"/>
+          <path d="M38 142 Q88 146 144 134" stroke-width="2"/>
+          <path d="M72 144 L66 130 M72 144 L82 132 M96 142 L90 128 M96 142 L108 130 M120 138 L116 126 M120 138 L132 128" stroke-width="1.5"/>
+        </g>
+        <g fill="#355e47" stroke="#1e3c2c" stroke-width="1" stroke-linejoin="round">
+          <path d="M32 116 C16 108, 8 92, 14 76 C24 84, 32 90, 42 92 C38 102, 36 110, 32 116 Z"/>
+          <path d="M46 110 C54 92, 70 82, 86 84 C78 96, 74 104, 74 114 C62 114, 52 112, 46 110 Z"/>
+          <path d="M68 128 C82 116, 100 112, 118 118 C106 126, 100 132, 96 140 C84 136, 76 132, 68 128 Z"/>
+          <path d="M22 130 C10 132, 2 140, 4 150 C14 146, 22 144, 30 146 C28 138, 26 134, 22 130 Z"/>
+        </g>
+        <g>
+          <circle cx="48" cy="76" r="4.2" fill="#d04548"/>
+          <circle cx="56" cy="70" r="3.5" fill="#a8262b"/>
+          <circle cx="58" cy="80" r="3.3" fill="#e06163"/>
+          <circle cx="104" cy="96" r="4" fill="#d04548"/>
+          <circle cx="112" cy="102" r="3.5" fill="#a8262b"/>
+          <circle cx="106" cy="108" r="3.1" fill="#e06163"/>
+          <circle cx="46.8" cy="74.8" r="1" fill="#f7c4c6"/>
+        </g>
+        <!-- Hero Dusty-Red Rose -->
+        <g transform="translate(46, 118)">
+          <path d="M-25 -6 C-27 -24, -6 -29, 6 -23 C21 -27, 29 -10, 23 4 C27 19, 12 29, -2 23 C-17 27, -29 14, -25 -6 Z" fill="#a83c42" stroke="#6f1d24" stroke-width="1"/>
+          <circle cx="-8" cy="-6" r="12" fill="#c9595e" stroke="#8a2a31" stroke-width="0.8"/>
+          <circle cx="9" cy="-5" r="11.5" fill="#d6696e" stroke="#8a2a31" stroke-width="0.8"/>
+          <circle cx="7" cy="9" r="11" fill="#be4f54" stroke="#8a2a31" stroke-width="0.8"/>
+          <circle cx="-7" cy="9" r="11" fill="#cc5d62" stroke="#8a2a31" stroke-width="0.8"/>
+          <path d="M-9 -2 C-9 -11, 8 -12, 9 -2 C10 8, -3 12, -7 4 C-8 -3, 3 -7, 5 0" fill="#e2878b" stroke="#7d2228" stroke-width="1.2" stroke-linecap="round"/>
+        </g>
+        <!-- Smaller Cream Roses & Buds -->
+        <g transform="translate(22, 84) scale(0.56)">
+          <circle r="14" fill="#f6ede0" stroke="#c7b296" stroke-width="1.3"/>
+          <path d="M-6 -2 C-6 -9, 6 -9, 6 -2 C6 5, -3 8, -5 2" fill="#fdfaf5" stroke="#b8a182" stroke-width="1.3" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(92, 122) scale(0.62)">
+          <circle r="14" fill="#f6ede0" stroke="#c7b296" stroke-width="1.3"/>
+          <path d="M-6 -2 C-6 -9, 6 -9, 6 -2 C6 5, -3 8, -5 2" fill="#fdfaf5" stroke="#b8a182" stroke-width="1.3" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(130, 128) scale(0.46)">
+          <circle r="12" fill="#faf4ea" stroke="#c7b296" stroke-width="1.6"/>
+        </g>
+      </symbol>
+
+      <!-- Page 3: Delicate Inner Stationery Corner Motif -->
+      <symbol id="p3-mini-corner" viewBox="0 0 64 64">
+        <g stroke="#4a6e58" stroke-linecap="round" stroke-width="1.2" fill="none">
+          <path d="M18 16 Q34 8 54 10"/>
+          <path d="M16 18 Q8 34 10 54"/>
+          <path d="M36 11 L42 6 M44 10 L50 5 M11 36 L6 42 M10 44 L5 50"/>
+        </g>
+        <g fill="#3e6650" stroke="#254233" stroke-width="0.7">
+          <path d="M22 14 C28 8, 36 8, 40 12 C34 16, 28 18, 22 14 Z"/>
+          <path d="M14 22 C8 28, 8 36, 12 40 C16 34, 18 28, 14 22 Z"/>
+        </g>
+        <circle cx="38" cy="18" r="2.2" fill="#a8262b"/>
+        <circle cx="43" cy="15" r="1.9" fill="#c93a3e"/>
+        <circle cx="18" cy="38" r="2.2" fill="#a8262b"/>
+        <circle cx="15" cy="43" r="1.9" fill="#c93a3e"/>
+        <g transform="translate(18, 18)">
+          <circle r="8.5" fill="#b84a52" stroke="#7d232b" stroke-width="0.8"/>
+          <circle cx="-2" cy="-2" r="4.5" fill="#cf6a70"/>
+          <path d="M-3 -1 C-3 -4, 3 -4, 3 -1 C3 2, -1 3, -2 1" fill="none" stroke="#7d232b" stroke-width="1" stroke-linecap="round"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+  <!-- Full-viewport starry & snowy winter backdrop -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <!-- Centered postcard stage (full-screen 100dvh on mobile, 520px framed postcard on PC) -->
+  <div class="app-shell">
+    <main class="stage-frame dark-hud" aria-live="polite">
+      <!-- Seamless Top Story Header: 5 exact pill segments + speaker icon -->
+      <header class="stage-hud" id="stage-hud">
+        <nav class="progress-dots" aria-label="Greeting steps">
+          <button class="dot active" data-step="1" aria-label="Opening card" aria-current="step"></button>
+          <button class="dot" data-step="2" aria-label="Carol team dance"></button>
+          <button class="dot" data-step="3" aria-label="Happy Christmas"></button>
+          <button class="dot" data-step="4" aria-label="History reel"></button>
+          <button class="dot" data-step="5" aria-label="Snow globe"></button>
+          <button class="dot" data-step="6" aria-label="Envelope and letter"></button>
+          <button class="dot" data-step="7" aria-label="Customize and send"></button>
+        </nav>
+        <div class="hud-right">
+          <button class="hud-audio-btn muted" id="global-audio-btn" type="button" aria-label="Toggle sound">
+            <svg class="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+            <svg class="icon-sound-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+              <line x1="22" y1="9" x2="16" y2="15"/>
+              <line x1="16" y1="9" x2="22" y2="15"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- STAGE 1: Matte Deep Crimson Opening Card + Pure ASCII Roses + Matte 3D Santa -->
+      <section class="stage stage-p1-crimson active" id="stage-1" data-stage="1" aria-label="Welcome">
+        <!-- Pure monospaced HTML/CSS ASCII rose columns (zero sparkle watermark) -->
+        <pre class="sg-ascii sg-ascii-l" aria-hidden="true">  @--*
+ \\**//
+  \  /
+  _)(_
+  || |
+\-._.-*
+\_\|/_/
+  \  /
+ |`. / +
+  \|/
+ /,-^-)_
+(| (@) )
+ \__--/
+  `-*'
+  \--'/
+   \/
+ /`..
+  @--*
+ \,**,/
+  \  /
+  _)(_
+   \|/
+  \/|\/
+  \  /
++./-`-
+  ,-*-
+ /|(@))
+  \__/'
+ /`..
+  \  /
++.  -+
+ /`*-_
+/( @ )
+ \_-_/
+  | |
+ /`-`-`
+| (@) |
+ `---'</pre>
+        <pre class="sg-ascii sg-ascii-r" aria-hidden="true">*--@
+\\**//
+ \  /
+ _)(_
+ | ||
+*-._.-/
+\_\|/_/
+ \  /
++ / .'|
+ \|/
+_(^-.,\
+( (@) |)
+ \--__/
+  `*-'
+ \`--/
+  \/
+ ..'\
+*--@
+\,**,/
+ \  /
+ _)(_
+ \|/
+\/|\/
+ \  /
+-`-/.+
+ -*-
+((@)|\
+ `\__/
+ ..'\
+ \  /
++-  .+
+_-*`\
+( @ )\
+\_-_/
+ | |
+`-`-'\
+| (@) |
+ `---'</pre>
+
+        <div class="stage-inner p1c-inner">
+          <!-- Upper center cream speech bubble with centered downward tail -->
+          <div class="p1c-bubble" role="status">
+            <span>Ho Ho Ho! Hi <span id="intro-speech-to">Friend</span>!<br>Someone sent you a special<br>holiday surprise...</span>
+          </div>
+
+          <!-- Center hero: Standing matte clay-style waving Santa with forest-green mittens -->
+          <div class="p1c-santa-wrap">
+            <svg class="p1c-santa-svg" viewBox="0 0 220 224" role="img" aria-label="Smiling Santa Claus waving cheerfully">
+              <!-- Soft matte ground shadow -->
+              <ellipse cx="108" cy="206" rx="54" ry="9" fill="rgba(54, 6, 12, 0.36)"/>
+
+              <!-- Dark brown boots -->
+              <ellipse cx="88" cy="200" rx="18" ry="10" fill="#3f2b22"/>
+              <ellipse cx="128" cy="200" rx="18" ry="10" fill="#3f2b22"/>
+              <!-- Red pant legs + cream cuff -->
+              <rect x="74" y="172" width="26" height="24" rx="8" fill="#a82328"/>
+              <rect x="116" y="172" width="26" height="24" rx="8" fill="#a82328"/>
+              <rect x="72" y="180" width="30" height="9" rx="4.5" fill="#f5efe2"/>
+              <rect x="114" y="180" width="30" height="9" rx="4.5" fill="#f5efe2"/>
+
+              <!-- Relaxed right arm (viewer's left) + matte forest-green mitten -->
+              <path d="M68 118 C52 128, 44 146, 48 164" stroke="#b5262b" stroke-width="22" stroke-linecap="round" fill="none"/>
+              <ellipse cx="48" cy="158" rx="13" ry="7" fill="#f5efe2"/>
+              <circle cx="48" cy="168" r="11" fill="#225236"/>
+              <circle cx="56" cy="165" r="5" fill="#225236"/>
+
+              <!-- Raised waving left arm (viewer's right) + matte forest-green mitten -->
+              <g class="p1c-wave-arm">
+                <path d="M148 118 C166 112, 176 96, 178 78" stroke="#b5262b" stroke-width="22" stroke-linecap="round" fill="none"/>
+                <ellipse cx="176" cy="84" rx="13" ry="7" transform="rotate(-10 176 84)" fill="#f5efe2"/>
+                <ellipse cx="178" cy="70" rx="11" ry="13" fill="#225236"/>
+                <ellipse cx="168" cy="72" rx="5.5" ry="7" transform="rotate(-24 168 72)" fill="#225236"/>
+              </g>
+
+              <!-- Matte red coat body -->
+              <path d="M64 126 C64 96, 152 96, 152 126 L158 176 C158 184, 58 184, 58 176 Z" fill="#b8272c"/>
+              <!-- Center cream fur trim -->
+              <rect x="98" y="108" width="20" height="72" rx="6" fill="#f5efe2"/>
+              <!-- Bottom coat fur trim -->
+              <rect x="57" y="166" width="102" height="16" rx="8" fill="#f5efe2"/>
+
+              <!-- Dark brown belt & muted brass/gold buckle -->
+              <rect x="61" y="140" width="94" height="16" rx="5" fill="#3f2b22"/>
+              <rect x="94" y="138" width="28" height="20" rx="4" fill="#c29a42"/>
+              <rect x="100" y="143" width="16" height="10" rx="2" fill="#3f2b22"/>
+
+              <!-- Face -->
+              <circle cx="108" cy="76" r="30" fill="#f4cbb1"/>
+              <!-- Ears -->
+              <circle cx="78" cy="78" r="6" fill="#ebc0a6"/>
+              <circle cx="138" cy="78" r="6" fill="#ebc0a6"/>
+              <!-- Soft rosy cheeks -->
+              <ellipse cx="92" cy="84" rx="7" ry="4.5" fill="#e59d92" opacity="0.55"/>
+              <ellipse cx="124" cy="84" rx="7" ry="4.5" fill="#e59d92" opacity="0.55"/>
+              <!-- Eyes -->
+              <circle cx="98" cy="73" r="3.4" fill="#2b1e1c"/>
+              <circle cx="118" cy="73" r="3.4" fill="#2b1e1c"/>
+              <circle cx="99" cy="71.8" r="1" fill="#ffffff"/>
+              <circle cx="119" cy="71.8" r="1" fill="#ffffff"/>
+              <!-- Soft white eyebrows -->
+              <path d="M92 65 Q98 62 104 65" stroke="#fdfaf5" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+              <path d="M112 65 Q118 62 124 65" stroke="#fdfaf5" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+              <!-- Nose -->
+              <ellipse cx="108" cy="80" rx="6.5" ry="5" fill="#e7a694"/>
+              <!-- Joyful smile -->
+              <path d="M99 90 Q108 99 117 90 Z" fill="#7c2327"/>
+
+              <!-- Fluffy matte white beard -->
+              <path d="M78 80 C72 108, 86 128, 108 130 C130 128, 144 108, 138 80 C128 92, 88 92, 78 80 Z" fill="#f9f6f0"/>
+              <!-- Mustache -->
+              <path d="M108 84 C98 81, 86 86, 84 95 C94 97, 102 93, 108 88 C114 93, 122 97, 132 95 C130 86, 118 81, 108 84 Z" fill="#ffffff"/>
+
+              <!-- Pointed matte red Santa hat curving left + cream pom-pom -->
+              <path d="M76 58 C78 24, 120 14, 140 42 C144 48, 144 54, 140 58 Z" fill="#b8272c"/>
+              <path d="M78 36 C60 36, 52 50, 54 68 L66 68 C68 54, 74 48, 84 46 Z" fill="#b8272c"/>
+              <circle cx="56" cy="74" r="10.5" fill="#f5efe2"/>
+              <rect x="72" y="52" width="72" height="14" rx="7" fill="#f5efe2"/>
+            </svg>
+          </div>
+
+          <!-- Greeting Text Block -->
+          <div class="p1c-copy">
+            <h1 class="p1c-title">A Christmas Card<br>For <span id="intro-to">Friend</span></h1>
+            <p class="p1c-from" id="intro-from-wrap">From <span id="intro-from">Me</span></p>
+            <p class="p1c-sub">Tap below to unwrap your card</p>
+          </div>
+
+          <!-- Solid matte forest-green pill button (no emojis, no spoilers) -->
+          <button class="btn sg-next-btn p1c-open-btn" id="btn-open" type="button">
+            <span>Tap to Open</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STAGE 2: High-Detail Animated Christmas Carol Team Dance + Fireworks -->
+      <section class="stage stage-carol" id="stage-2" data-stage="2" aria-label="Christmas carol team dancing">
+        <!-- Real carol soundtrack for Page 2 -->
+        <audio id="carol-audio" src="carol.mp3" loop preload="auto"></audio>
+
+        <!-- Live canvas: ascending rockets, multi-ring fireworks w/ trails, snowfall & rising music notes -->
+        <canvas id="carol-fw-canvas" aria-hidden="true"></canvas>
+
+        <!-- Optional drop-in MP4 slot: place assets/carol.mp4 to swap in your own video -->
+        <video id="carol-mp4" class="carol-mp4" playsinline loop preload="none" hidden>
+          <source src="assets/carol.mp4" type="video/mp4">
+        </video>
+
+        <!-- High-Detail Hand-Drawn Cartoon Carol Team Scene -->
+        <svg class="carol-scene-svg" id="carol-scene-svg" viewBox="0 0 360 640" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Santa and carol team dancing with drums, trumpet, cymbals, star stick, coconut palms, and fireworks">
+          <defs>
+            <linearGradient id="carol-sky-g" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#07111e"/>
+              <stop offset="48%" stop-color="#14263b"/>
+              <stop offset="78%" stop-color="#293647"/>
+              <stop offset="100%" stop-color="#3c3734"/>
+            </linearGradient>
+            <radialGradient id="carol-moon-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff4cc" stop-opacity="0.55"/>
+              <stop offset="45%" stop-color="#f2d282" stop-opacity="0.16"/>
+              <stop offset="100%" stop-color="#f2d282" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="carol-win-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffd96b" stop-opacity="0.82"/>
+              <stop offset="55%" stop-color="#f5b43d" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#f5b43d" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="carol-star-aura" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff2a6" stop-opacity="0.85"/>
+              <stop offset="50%" stop-color="#f5b93b" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#f5b93b" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="carol-wall-g" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e5c899"/>
+              <stop offset="75%" stop-color="#d4b07e"/>
+              <stop offset="100%" stop-color="#bc9463"/>
+            </linearGradient>
+            <linearGradient id="carol-roof-g" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#d25236"/>
+              <stop offset="100%" stop-color="#9e301b"/>
+            </linearGradient>
+            <linearGradient id="carol-yard-g" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#6d533d"/>
+              <stop offset="35%" stop-color="#84674f"/>
+              <stop offset="100%" stop-color="#5a4332"/>
+            </linearGradient>
+            <linearGradient id="carol-gold-g" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fce074"/>
+              <stop offset="100%" stop-color="#c99024"/>
+            </linearGradient>
+            <linearGradient id="carol-drum-g" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fdf9f0"/>
+              <stop offset="100%" stop-color="#e5dac2"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Rich Twilight Sky -->
+          <rect width="360" height="640" fill="url(#carol-sky-g)"/>
+
+          <!-- Soft Crescent Moon & Atmospheric Halo -->
+          <circle cx="294" cy="108" r="56" fill="url(#carol-moon-glow)" class="p3-candle"/>
+          <path d="M298 84 A22 22 0 1 0 316 120 A17 17 0 1 1 298 84 Z" fill="#fff3c9" opacity="0.92"/>
+
+          <!-- Distant Tropical Horizon Hills (2 layered depths) -->
+          <path d="M-10 354 Q60 282 142 316 T288 292 T370 318 L370 430 L-10 430 Z" fill="#10292d" opacity="0.88"/>
+          <path d="M-10 346 Q46 296 108 332 Q168 300 232 328 Q304 294 370 336 L370 430 L-10 430 Z" fill="#173e38" stroke="#0d1e1c" stroke-width="2.2"/>
+          <!-- Bush leaf highlights -->
+          <path d="M18 332 Q36 312 58 326 M304 328 Q322 310 344 326" stroke="#245a4d" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.65"/>
+
+          <!-- Detailed Swaying Coconut Palms with Bark Rings & Coconuts -->
+          <g class="carol-palm carol-palm-l">
+            <path d="M36 392 Q42 276 28 170" stroke="#4d3320" stroke-width="15" stroke-linecap="round" fill="none"/>
+            <path d="M36 392 Q42 276 28 170" stroke="#755136" stroke-width="6" stroke-dasharray="3 10" stroke-linecap="round" fill="none" opacity="0.7"/>
+            <path d="M36 392 Q42 276 28 170" stroke="#1a110c" stroke-width="2" fill="none"/>
+            <!-- Coconut bunch -->
+            <circle cx="24" cy="182" r="5.2" fill="#4f351e" stroke="#1a110c" stroke-width="1.3"/>
+            <circle cx="33" cy="184" r="5" fill="#5e3f23" stroke="#1a110c" stroke-width="1.3"/>
+            <circle cx="28" cy="175" r="4.6" fill="#3f2816" stroke="#1a110c" stroke-width="1.3"/>
+            <g transform="translate(28,174)" stroke="#0f1b13" stroke-width="1.8" stroke-linejoin="round">
+              <path d="M0 0 Q-48 -28 -86 12 Q-42 -4 0 0Z" fill="#286140"/>
+              <path d="M0 0 Q-28 -60 -10 -92 Q-6 -42 0 0Z" fill="#337a51"/>
+              <path d="M0 0 Q38 -52 84 -32 Q36 -18 0 0Z" fill="#2d6e49"/>
+              <path d="M0 0 Q56 -12 92 22 Q44 4 0 0Z" fill="#235437"/>
+              <path d="M0 0 Q-46 18 -68 58 Q-28 24 0 0Z" fill="#1e4930"/>
+            </g>
+          </g>
+
+          <g class="carol-palm carol-palm-r">
+            <path d="M324 392 Q314 272 330 162" stroke="#4d3320" stroke-width="15" stroke-linecap="round" fill="none"/>
+            <path d="M324 392 Q314 272 330 162" stroke="#755136" stroke-width="6" stroke-dasharray="3 10" stroke-linecap="round" fill="none" opacity="0.7"/>
+            <path d="M324 392 Q314 272 330 162" stroke="#1a110c" stroke-width="2" fill="none"/>
+            <circle cx="326" cy="174" r="5" fill="#4f351e" stroke="#1a110c" stroke-width="1.3"/>
+            <circle cx="335" cy="176" r="4.8" fill="#5e3f23" stroke="#1a110c" stroke-width="1.3"/>
+            <g transform="translate(330,166)" stroke="#0f1b13" stroke-width="1.8" stroke-linejoin="round">
+              <path d="M0 0 Q48 -28 84 10 Q42 -4 0 0Z" fill="#286140"/>
+              <path d="M0 0 Q22 -58 4 -90 Q4 -42 0 0Z" fill="#337a51"/>
+              <path d="M0 0 Q-40 -54 -84 -34 Q-36 -18 0 0Z" fill="#2d6e49"/>
+              <path d="M0 0 Q-58 -14 -92 20 Q-44 4 0 0Z" fill="#235437"/>
+              <path d="M0 0 Q44 18 66 56 Q28 24 0 0Z" fill="#1e4930"/>
+            </g>
+          </g>
+
+          <!-- Textured Courtyard Ground + Warm Window Spill Pools -->
+          <rect x="0" y="388" width="360" height="252" fill="url(#carol-yard-g)"/>
+          <path d="M0 390 L360 390" stroke="#2c1d14" stroke-width="2.2"/>
+          <!-- Subtle courtyard stone pebbles -->
+          <g fill="#5c4432" opacity="0.45">
+            <ellipse cx="44" cy="430" rx="18" ry="6"/><ellipse cx="148" cy="442" rx="22" ry="7"/>
+            <ellipse cx="264" cy="432" rx="20" ry="6"/><ellipse cx="86" cy="542" rx="24" ry="7"/>
+            <ellipse cx="212" cy="568" rx="26" ry="8"/><ellipse cx="308" cy="534" rx="18" ry="6"/>
+            <ellipse cx="164" cy="602" rx="28" ry="8"/><ellipse cx="64" cy="606" rx="22" ry="6"/>
+          </g>
+          <!-- Warm golden light pools spilled on the yard -->
+          <ellipse cx="105" cy="414" rx="44" ry="14" fill="#f7c85c" opacity="0.16"/>
+          <ellipse cx="255" cy="414" rx="44" ry="14" fill="#f7c85c" opacity="0.16"/>
+
+          <!-- High-Detail Tiled-Roof Kerala House -->
+          <g stroke="#1f1512" stroke-width="2.4" stroke-linejoin="round">
+            <!-- Porch foundation step -->
+            <rect x="56" y="384" width="248" height="12" rx="3" fill="#9c7e5b"/>
+            <!-- Main wall with warm gradient -->
+            <rect x="64" y="294" width="232" height="94" fill="url(#carol-wall-g)"/>
+            <!-- Under-eave shadow band -->
+            <rect x="64" y="294" width="232" height="10" fill="#7d5d3d" opacity="0.32" stroke="none"/>
+            <!-- Wooden Porch Pillars -->
+            <rect x="138" y="298" width="8" height="86" fill="#73482b"/>
+            <rect x="214" y="298" width="8" height="86" fill="#73482b"/>
+            <!-- Double Front Wooden Door with Wreath -->
+            <rect x="160" y="318" width="40" height="66" rx="2" fill="#6b3e24"/>
+            <line x1="180" y1="318" x2="180" y2="384" stroke="#3d2112" stroke-width="2"/>
+            <circle cx="175" cy="354" r="2" fill="#e8b83c" stroke="none"/>
+            <circle cx="185" cy="354" r="2" fill="#e8b83c" stroke="none"/>
+            <circle cx="180" cy="336" r="8" fill="#2c6344" stroke="#183b28" stroke-width="1.5"/>
+            <circle cx="180" cy="336" r="4.5" fill="none" stroke="#d94e45" stroke-width="1.6"/>
+            <!-- Potted Plants by Door -->
+            <g stroke-width="1.6">
+              <polygon points="146,384 156,384 154,372 148,372" fill="#b44f2f"/>
+              <path d="M151 372 Q144 360 148 354 Q152 362 151 372 Q158 360 156 355" fill="#2d6a49"/>
+              <polygon points="204,384 214,384 212,372 206,372" fill="#b44f2f"/>
+              <path d="M209 372 Q202 360 206 354 Q210 362 209 372 Q216 360 214 355" fill="#2d6a49"/>
+            </g>
+
+            <!-- Left Glowing Window + Halos + Wooden Shutters -->
+            <circle cx="105" cy="336" r="44" fill="url(#carol-win-glow)" stroke="none" class="p3-candle"/>
+            <rect x="74" y="314" width="8" height="44" rx="1" fill="#6b3e24"/>
+            <rect x="128" y="314" width="8" height="44" rx="1" fill="#6b3e24"/>
+            <rect x="82" y="314" width="46" height="44" fill="#ffe17d"/>
+            <rect x="82" y="314" width="46" height="44" fill="url(#carol-win-glow)" stroke="none"/>
+            <line x1="105" y1="314" x2="105" y2="358"/>
+            <line x1="82" y1="336" x2="128" y2="336"/>
+
+            <!-- Right Glowing Window + Halos + Wooden Shutters -->
+            <circle cx="255" cy="336" r="44" fill="url(#carol-win-glow)" stroke="none" class="p3-candle"/>
+            <rect x="224" y="314" width="8" height="44" rx="1" fill="#6b3e24"/>
+            <rect x="278" y="314" width="8" height="44" rx="1" fill="#6b3e24"/>
+            <rect x="232" y="314" width="46" height="44" fill="#ffe17d"/>
+            <rect x="232" y="314" width="46" height="44" fill="url(#carol-win-glow)" stroke="none"/>
+            <line x1="255" y1="314" x2="255" y2="358"/>
+            <line x1="232" y1="336" x2="278" y2="336"/>
+
+            <!-- Terracotta Tiled Roof w/ Horizontal Tile Courses -->
+            <polygon points="38,296 86,214 274,214 322,296" fill="url(#carol-roof-g)"/>
+            <!-- Roof ridge cap -->
+            <rect x="84" y="210" width="192" height="7" rx="3" fill="#822212"/>
+            <!-- Tile course lines -->
+            <g stroke="#5c1e12" stroke-width="1.5" opacity="0.72">
+              <line x1="112" y1="217" x2="80" y2="296"/>
+              <line x1="146" y1="217" x2="128" y2="296"/>
+              <line x1="180" y1="217" x2="180" y2="296"/>
+              <line x1="214" y1="217" x2="232" y2="296"/>
+              <line x1="248" y1="217" x2="280" y2="296"/>
+              <line x1="72" y1="238" x2="288" y2="238"/>
+              <line x1="59" y1="260" x2="301" y2="260"/>
+              <line x1="47" y1="280" x2="313" y2="280"/>
+            </g>
+
+            <!-- Hanging Paper Nakshathram (Christmas Star) on Roof Eave -->
+            <g transform="translate(180, 294)"><g class="carol-eave-star">
+              <line x1="0" y1="0" x2="0" y2="18" stroke="#e8c87a" stroke-width="1.6"/>
+              <circle cx="0" cy="30" r="24" fill="url(#carol-star-aura)" stroke="none"/>
+              <polygon points="0,14 4.5,24 15,25 7,32 9.5,43 0,37 -9.5,43 -7,32 -15,25 -4.5,24" fill="#ffe67a" stroke="#7d4a18" stroke-width="1.4"/>
+              <polygon points="0,20 2.5,26 9,27 4,31 5.5,37 0,33.5 -5.5,37 -4,31 -9,27 -2.5,26" fill="#d94436" stroke="none"/>
+            </g></g>
+
+            <!-- Twinkling Fairy Lights String w/ Cord & Glow Halos -->
+            <path d="M46 296 Q112 310 180 304 Q248 310 314 296" fill="none" stroke="#1b1412" stroke-width="2"/>
+            <g class="carol-lights">
+              <circle cx="60" cy="301" r="5" fill="#ff6b5c"/><circle cx="84" cy="304" r="5" fill="#ffe066"/>
+              <circle cx="108" cy="306" r="5" fill="#5ce193"/><circle cx="132" cy="306" r="5" fill="#fffaf0"/>
+              <circle cx="156" cy="305" r="5" fill="#ff6b5c"/><circle cx="204" cy="305" r="5" fill="#ffe066"/>
+              <circle cx="228" cy="306" r="5" fill="#5ce193"/><circle cx="252" cy="306" r="5" fill="#fffaf0"/>
+              <circle cx="276" cy="304" r="5" fill="#ff6b5c"/><circle cx="300" cy="301" r="5" fill="#ffe066"/>
+            </g>
+          </g>
+
+          <!-- Soft Ground Contact Shadows under all 7 dancers -->
+          <g fill="rgba(32, 18, 10, 0.36)">
+            <ellipse cx="54" cy="426" rx="26" ry="7"/>
+            <ellipse cx="180" cy="424" rx="34" ry="8"/>
+            <ellipse cx="288" cy="426" rx="26" ry="7"/>
+            <ellipse cx="32" cy="542" rx="24" ry="7"/>
+            <ellipse cx="114" cy="578" rx="40" ry="10"/>
+            <ellipse cx="242" cy="568" rx="26" ry="7"/>
+            <ellipse cx="332" cy="542" rx="24" ry="7"/>
+          </g>
+
+          <!-- BACK ROW: Star-stick friend (green), Dancing Santa, Trumpet friend (purple) -->
+          <!-- Green shirt friend waving spinning Christmas star stick + fluttering scarf & tassels -->
+          <g transform="translate(54, 344)"><g class="carol-dancer carol-d1" stroke="#1b1412" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M-10 48 L-14 78" stroke="#233754" stroke-width="9.5"/>
+            <path d="M10 48 L14 78" stroke="#233754" stroke-width="9.5"/>
+            <!-- Shoes w/ soles & laces -->
+            <ellipse cx="-16" cy="80" rx="12" ry="6.2" fill="#54321a"/>
+            <path d="M-26 83 Q-16 86 -6 83" stroke="#e5dcc8" stroke-width="1.6" fill="none"/>
+            <ellipse cx="16" cy="80" rx="12" ry="6.2" fill="#54321a"/>
+            <path d="M6 83 Q16 86 26 83" stroke="#e5dcc8" stroke-width="1.6" fill="none"/>
+            <g class="carol-arm-l">
+              <path d="M-20 18 Q-40 16 -46 -6" fill="none" stroke="#2b8c52" stroke-width="11.5"/>
+              <path d="M-41 -2 L-51 -2" stroke="#1b5934" stroke-width="2.5"/>
+              <circle cx="-46" cy="-9" r="7.2" fill="#e6b38f"/>
+              <circle cx="-41" cy="-8" r="3" fill="#e6b38f"/>
+            </g>
+            <g class="carol-star-arm">
+              <path d="M20 18 Q36 6 38 -18" fill="none" stroke="#2b8c52" stroke-width="11.5"/>
+              <circle cx="38" cy="-20" r="6.8" fill="#e6b38f"/>
+              <line x1="38" y1="-12" x2="46" y2="-76" stroke="#c89e52" stroke-width="5"/>
+              <line x1="39.5" y1="-16" x2="46.5" y2="-74" stroke="#f0d48f" stroke-width="1.5" stroke-dasharray="4 6"/>
+              <!-- Swaying paper nakshathram tassels -->
+              <g transform="translate(46, -68)"><g class="carol-tassel">
+                <path d="M-6 2 Q-12 18 -8 30" stroke="#e0463a" stroke-width="2.4" fill="none"/>
+                <path d="M0 4 Q0 22 4 34" stroke="#f5cb52" stroke-width="2.4" fill="none"/>
+                <path d="M6 2 Q12 18 10 29" stroke="#f8f4ec" stroke-width="2.2" fill="none"/>
+              </g></g>
+              <circle cx="46" cy="-78" r="36" fill="url(#carol-star-aura)" stroke="none" class="p3-candle"/>
+              <g transform="translate(46, -78)"><g class="carol-spin-star">
+                <polygon points="0,-29 7.5,-10 27,-10 11.5,2.5 17.5,23 0,10.5 -17.5,23 -11.5,2.5 -27,-10 -7.5,-10" fill="url(#carol-gold-g)"/>
+                <polygon points="0,-16 4,-5 16,-5 6,2 10,13 0,6 -10,13 -6,2 -16,-5 -4,-5" fill="#e0463a"/>
+                <circle cx="0" cy="0" r="4" fill="#fff4bd" stroke="none"/>
+              </g></g>
+            </g>
+            <rect x="-22" y="10" width="44" height="44" rx="12" fill="#2b8c52"/>
+            <!-- Cozy sweater stripe & buttons -->
+            <path d="M-21 38 L21 38" stroke="#1f6b3e" stroke-width="4" opacity="0.6"/>
+            <path d="M-12 10 Q0 20 12 10" fill="none" stroke="#f5efe2" stroke-width="2"/>
+            <circle cx="0" cy="24" r="2.2" fill="#fff5eb"/><circle cx="0" cy="34" r="2.2" fill="#fff5eb"/>
+            <!-- Fluttering red scarf -->
+            <rect x="-15" y="6" width="30" height="8" rx="4" fill="#c8282c"/>
+            <g transform="translate(-12, 12)"><path class="carol-scarf" d="M0 0 Q-8 10 -4 20 L4 18 Q2 9 6 0 Z" fill="#b82328"/></g>
+            <circle cx="0" cy="-14" r="24" fill="#dda47d"/>
+            <ellipse cx="-14" cy="-9" rx="5" ry="3" fill="#e67e73" stroke="none" opacity="0.5"/>
+            <ellipse cx="14" cy="-9" rx="5" ry="3" fill="#e67e73" stroke="none" opacity="0.5"/>
+            <path d="M-24 -18 Q-20 -42 0 -42 Q22 -42 24 -18 Q10 -28 0 -20 Q-12 -28 -24 -18 Z" fill="#1e1714"/>
+            <path d="M-12 -32 Q-2 -38 10 -31" fill="none" stroke="#4a3c37" stroke-width="2"/>
+            <!-- Expressive eyebrows -->
+            <path d="M-13 -23 Q-8 -26 -3 -23 M3 -23 Q8 -26 13 -23" fill="none" stroke="#1e1714" stroke-width="2"/>
+            <ellipse cx="-8" cy="-15" rx="4.5" ry="6" fill="#fff"/><ellipse cx="8" cy="-15" rx="4.5" ry="6" fill="#fff"/>
+            <circle cx="-7" cy="-14" r="2.4" fill="#111"/><circle cx="9" cy="-14" r="2.4" fill="#111"/>
+            <circle cx="-8.2" cy="-15.5" r="1" fill="#fff" stroke="none"/><circle cx="7.8" cy="-15.5" r="1" fill="#fff" stroke="none"/>
+            <ellipse cx="0" cy="-6" rx="5.5" ry="4" fill="#c77e56"/>
+            <g transform="translate(0, 4)"><ellipse class="carol-sing-mouth sm1" cx="0" cy="0" rx="7" ry="6" fill="#6b1d22"/></g>
+          </g></g>
+
+          <!-- Dancing Santa Claus (Center — warm smile, golden spectacles, plush beard curls, does NOT sing) -->
+          <g transform="translate(180, 322)"><g class="carol-dancer carol-santa" stroke="#1b1412" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M-14 68 L-18 96" stroke="#b82328" stroke-width="14"/>
+            <path d="M14 68 L18 96" stroke="#b82328" stroke-width="14"/>
+            <ellipse cx="-20" cy="99" rx="15" ry="7.8" fill="#362115"/>
+            <path d="M-32 102 Q-20 106 -8 102" stroke="#1c120b" stroke-width="2" fill="none"/>
+            <ellipse cx="20" cy="99" rx="15" ry="7.8" fill="#362115"/>
+            <path d="M8 102 Q20 106 32 102" stroke="#1c120b" stroke-width="2" fill="none"/>
+            <g class="carol-arm-l">
+              <path d="M-24 22 Q-46 20 -52 -6" fill="none" stroke="#c8282c" stroke-width="14"/>
+              <ellipse cx="-50" cy="-2" rx="9" ry="5.5" fill="#f7f2e8"/>
+              <circle cx="-52" cy="-10" r="8" fill="#215236"/>
+              <circle cx="-45" cy="-8" r="3.4" fill="#215236"/>
+            </g>
+            <g class="carol-arm-r">
+              <path d="M24 22 Q46 20 52 -6" fill="none" stroke="#c8282c" stroke-width="14"/>
+              <ellipse cx="50" cy="-2" rx="9" ry="5.5" fill="#f7f2e8"/>
+              <circle cx="52" cy="-10" r="8" fill="#215236"/>
+              <circle cx="45" cy="-8" r="3.4" fill="#215236"/>
+            </g>
+            <rect x="-30" y="14" width="60" height="60" rx="14" fill="#c8282c"/>
+            <rect x="-6" y="14" width="12" height="54" fill="#f7f2e8"/>
+            <circle cx="0" cy="24" r="2.2" fill="#c29a42" stroke="none"/><circle cx="0" cy="34" r="2.2" fill="#c29a42" stroke="none"/>
+            <rect x="-30" y="64" width="60" height="10" rx="4" fill="#f7f2e8"/>
+            <rect x="-30" y="42" width="60" height="12" fill="#231c18"/>
+            <rect x="-10" y="40" width="20" height="16" rx="3" fill="url(#carol-gold-g)"/>
+            <rect x="-5" y="44" width="10" height="8" rx="1.5" fill="#231c18"/>
+            <line x1="-8" y1="42" x2="-4" y2="54" stroke="#fff6cc" stroke-width="1.4" opacity="0.7"/>
+            <circle cx="0" cy="-14" r="24" fill="#f0bca0"/>
+            <ellipse cx="-14" cy="-11" rx="5.5" ry="3.5" fill="#e58c82" stroke="none" opacity="0.6"/>
+            <ellipse cx="14" cy="-11" rx="5.5" ry="3.5" fill="#e58c82" stroke="none" opacity="0.6"/>
+            <!-- Fluffy layered beard w/ curl lines -->
+            <path d="M-25 -6 C-30 22, -12 28, 0 24 C12 28, 30 22, 25 -6 Z" fill="#fcfaf5"/>
+            <path d="M-12 -8 Q0 -14 12 -8" fill="none" stroke="#dfd5c5" stroke-width="1.6"/>
+            <path d="M-14 6 Q-6 12 0 6 Q6 12 14 6" fill="none" stroke="#e4dccd" stroke-width="1.4"/>
+            <ellipse cx="-8" cy="-18" rx="4.5" ry="5.5" fill="#fff"/><ellipse cx="8" cy="-18" rx="4.5" ry="5.5" fill="#fff"/>
+            <circle cx="-7" cy="-17" r="2.2" fill="#111"/><circle cx="9" cy="-17" r="2.2" fill="#111"/>
+            <circle cx="-8" cy="-18.5" r="0.9" fill="#fff" stroke="none"/><circle cx="8" cy="-18.5" r="0.9" fill="#fff" stroke="none"/>
+            <!-- Delicate golden spectacles -->
+            <g fill="none" stroke="#d4a135" stroke-width="1.5">
+              <circle cx="-8" cy="-18" r="6.4"/><circle cx="8" cy="-18" r="6.4"/>
+              <line x1="-1.6" y1="-18" x2="1.6" y2="-18"/>
+            </g>
+            <path d="M-14 -26 Q-8 -30 -2 -26 M2 -26 Q8 -30 14 -26" fill="none" stroke="#ffffff" stroke-width="2.8"/>
+            <ellipse cx="0" cy="-10" rx="6" ry="4.5" fill="#dd8e73"/>
+            <path d="M-9 -2 Q0 7 9 -2" fill="none" stroke="#6b1d22" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M-26 -24 C-20 -58, 22 -58, 28 -24 Z" fill="#c8282c"/>
+            <path d="M24 -40 Q42 -36 44 -18" stroke="#c8282c" stroke-width="12" fill="none"/>
+            <g transform="translate(46, -16)"><circle class="carol-pom" cx="0" cy="0" r="8.2" fill="#f7f2e8"/></g>
+            <rect x="-28" y="-30" width="56" height="11" rx="5.5" fill="#f7f2e8"/>
+          </g></g>
+
+          <!-- Right friend in purple blowing detailed golden valve trumpet -->
+          <g transform="translate(288, 344)"><g class="carol-dancer carol-d2" stroke="#1b1412" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M-10 48 L-14 78" stroke="#233754" stroke-width="9.5"/>
+            <path d="M10 48 L14 78" stroke="#233754" stroke-width="9.5"/>
+            <ellipse cx="-16" cy="80" rx="12" ry="6.2" fill="#54321a"/>
+            <path d="M-26 83 Q-16 86 -6 83" stroke="#e5dcc8" stroke-width="1.6" fill="none"/>
+            <ellipse cx="16" cy="80" rx="12" ry="6.2" fill="#54321a"/>
+            <path d="M6 83 Q16 86 26 83" stroke="#e5dcc8" stroke-width="1.6" fill="none"/>
+            <rect x="-22" y="10" width="44" height="44" rx="12" fill="#7c4b9e"/>
+            <path d="M-12 10 Q0 20 12 10" fill="none" stroke="#f5efe2" stroke-width="2"/>
+            <circle cx="0" cy="24" r="2.2" fill="#fff5eb"/><circle cx="0" cy="36" r="2.2" fill="#fff5eb"/>
+            <!-- Bent arms holding trumpet -->
+            <path d="M-20 18 Q-4 14 14 6" fill="none" stroke="#7c4b9e" stroke-width="10"/>
+            <circle cx="15" cy="6" r="6" fill="#e6b38f"/>
+            <g transform="translate(10, 4)"><g class="carol-trumpet-bob">
+              <!-- Curved tubing loop -->
+              <rect x="-2" y="4" width="22" height="5" rx="2.5" fill="url(#carol-gold-g)"/>
+              <rect x="-8" y="-3.5" width="38" height="7" rx="3" fill="url(#carol-gold-g)"/>
+              <!-- Valve casings & pearl finger buttons -->
+              <line x1="6" y1="-9" x2="6" y2="-3" stroke="#d9a02a" stroke-width="2.6"/>
+              <line x1="12" y1="-9" x2="12" y2="-3" stroke="#d9a02a" stroke-width="2.6"/>
+              <line x1="18" y1="-9" x2="18" y2="-3" stroke="#d9a02a" stroke-width="2.6"/>
+              <circle cx="6" cy="-10" r="1.8" fill="#fff9eb" stroke="none"/>
+              <circle cx="12" cy="-10" r="1.8" fill="#fff9eb" stroke="none"/>
+              <circle cx="18" cy="-10" r="1.8" fill="#fff9eb" stroke="none"/>
+              <polygon points="28,-3.5 48,-16 48,16 28,3.5" fill="url(#carol-gold-g)"/>
+              <ellipse cx="48" cy="0" rx="3.2" ry="15" fill="#9c6812" stroke="#1b1412" stroke-width="1.5"/>
+              <line x1="31" y1="-3" x2="46" y2="-11" stroke="#fff7cc" stroke-width="1.6" opacity="0.72"/>
+            </g></g>
+            <circle cx="0" cy="-14" r="24" fill="#dda47d"/>
+            <!-- Puffed rosy cheek while blowing trumpet -->
+            <ellipse cx="-14" cy="-9" rx="5.5" ry="3.5" fill="#e67e73" stroke="none" opacity="0.55"/>
+            <ellipse cx="8" cy="-6" rx="7" ry="5" fill="#e89a84" stroke="#c77e56" stroke-width="1.2"/>
+            <path d="M-24 -18 Q-20 -42 0 -42 Q22 -42 24 -18 Q10 -28 0 -20 Q-12 -28 -24 -18 Z" fill="#1e1714"/>
+            <path d="M-12 -32 Q-2 -38 10 -31" fill="none" stroke="#4a3c37" stroke-width="2"/>
+            <path d="M-13 -23 Q-8 -26 -3 -23 M3 -23 Q8 -26 13 -23" fill="none" stroke="#1e1714" stroke-width="2"/>
+            <ellipse cx="-8" cy="-15" rx="4.5" ry="6" fill="#fff"/><ellipse cx="8" cy="-15" rx="4.5" ry="6" fill="#fff"/>
+            <circle cx="-7" cy="-14" r="2.4" fill="#111"/><circle cx="9" cy="-14" r="2.4" fill="#111"/>
+            <circle cx="-8.2" cy="-15.5" r="1" fill="#fff" stroke="none"/><circle cx="7.8" cy="-15.5" r="1" fill="#fff" stroke="none"/>
+            <ellipse cx="2" cy="-5" rx="5.5" ry="4" fill="#c77e56"/>
+            <g transform="translate(6, 3)"><circle class="carol-sing-mouth sm2" cx="0" cy="0" r="4.8" fill="#6b1d22"/></g>
+          </g></g>
+
+          <!-- FRONT ROW -->
+          <!-- Orange friend with detailed lathe-grooved bronze cymbals & clash sparks -->
+          <g transform="translate(32, 466)"><g class="carol-dancer carol-d3" stroke="#1b1412" stroke-width="2.3" stroke-linejoin="round">
+            <path d="M-10 42 L-14 72" stroke="#233754" stroke-width="9.5"/>
+            <path d="M10 42 L14 72" stroke="#233754" stroke-width="9.5"/>
+            <ellipse cx="-16" cy="74" rx="12" ry="6.2" fill="#54321a"/>
+            <path d="M-26 77 Q-16 80 -6 77" stroke="#e5dcc8" stroke-width="1.6" fill="none"/>
+            <ellipse cx="16" cy="74" rx="12" ry="6.2" fill="#54321a"/>
+            <path d="M6 77 Q16 80 26 77" stroke="#e5dcc8" stroke-width="1.6" fill="none"/>
+            <rect x="-22" y="4" width="44" height="44" rx="12" fill="#d9822b"/>
+            <path d="M-12 4 Q0 14 12 4" fill="none" stroke="#f5efe2" stroke-width="2"/>
+            <path d="M-20 14 Q-18 22 -12 20" fill="none" stroke="#d9822b" stroke-width="9"/>
+            <path d="M20 14 Q18 22 12 20" fill="none" stroke="#d9822b" stroke-width="9"/>
+            <g class="carol-cym-l">
+              <ellipse cx="-8" cy="18" rx="7" ry="26" fill="url(#carol-gold-g)"/>
+              <ellipse cx="-8" cy="18" rx="4.2" ry="18" fill="none" stroke="#a87616" stroke-width="0.9"/>
+              <ellipse cx="-9.5" cy="11" rx="2.2" ry="9" fill="#fff6cc" stroke="none" opacity="0.78"/>
+              <path d="M-14 18 L-19 18" stroke="#5c361a" stroke-width="3"/>
+            </g>
+            <g class="carol-cym-r">
+              <ellipse cx="10" cy="18" rx="7" ry="26" fill="url(#carol-gold-g)"/>
+              <ellipse cx="10" cy="18" rx="4.2" ry="18" fill="none" stroke="#a87616" stroke-width="0.9"/>
+              <ellipse cx="11.5" cy="11" rx="2.2" ry="9" fill="#fff6cc" stroke="none" opacity="0.78"/>
+              <path d="M16 18 L21 18" stroke="#5c361a" stroke-width="3"/>
+            </g>
+            <!-- Golden cymbal clash spark bursts -->
+            <g class="carol-cym-spark" stroke="#fff3a6" stroke-width="2" stroke-linecap="round">
+              <line x1="1" y1="-8" x2="1" y2="-18"/>
+              <line x1="-6" y1="-4" x2="-12" y2="-10"/>
+              <line x1="8" y1="-4" x2="14" y2="-10"/>
+            </g>
+            <circle cx="0" cy="-18" r="23" fill="#dda47d"/>
+            <ellipse cx="-13" cy="-13" rx="4.5" ry="2.8" fill="#e67e73" stroke="none" opacity="0.5"/>
+            <ellipse cx="13" cy="-13" rx="4.5" ry="2.8" fill="#e67e73" stroke="none" opacity="0.5"/>
+            <path d="M-23 -22 Q-18 -44 0 -44 Q20 -44 23 -22 Z" fill="#1e1714"/>
+            <path d="M-12 -26 Q-7 -29 -2 -26 M2 -26 Q7 -29 12 -26" fill="none" stroke="#1e1714" stroke-width="2"/>
+            <ellipse cx="-7" cy="-19" rx="4" ry="5.5" fill="#fff"/><ellipse cx="7" cy="-19" rx="4" ry="5.5" fill="#fff"/>
+            <circle cx="-6" cy="-18" r="2.2" fill="#111"/><circle cx="8" cy="-18" r="2.2" fill="#111"/>
+            <circle cx="-7" cy="-19.5" r="0.9" fill="#fff" stroke="none"/><circle cx="7" cy="-19.5" r="0.9" fill="#fff" stroke="none"/>
+            <g transform="translate(0, -2)"><ellipse class="carol-sing-mouth sm3" cx="0" cy="0" rx="6.5" ry="5.5" fill="#6b1d22"/></g>
+          </g></g>
+
+          <!-- Front-Center HIGH-DETAIL Star Bass Drummer (harness, V-laced ropes, brass lugs, bent arms, felt mallets, scarf!) -->
+          <g transform="translate(114, 488)"><g class="carol-dancer carol-drummer" stroke="#1b1412" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M-16 42 L-22 86" stroke="#233754" stroke-width="11"/>
+            <path d="M16 42 L22 86" stroke="#233754" stroke-width="11"/>
+            <!-- Detailed leather shoes w/ white soles & laces -->
+            <ellipse cx="-24" cy="90" rx="15" ry="7.8" fill="#54321a"/>
+            <path d="M-36 93 Q-24 97 -12 93" stroke="#f0e6d2" stroke-width="2" fill="none"/>
+            <line x1="-28" y1="86" x2="-20" y2="86" stroke="#d8cdb8" stroke-width="1.5"/>
+            <ellipse cx="24" cy="90" rx="15" ry="7.8" fill="#54321a"/>
+            <path d="M12 93 Q24 97 36 93" stroke="#f0e6d2" stroke-width="2" fill="none"/>
+            <line x1="20" y1="86" x2="28" y2="86" stroke="#d8cdb8" stroke-width="1.5"/>
+
+            <!-- Shirt shoulders + Cross-chest leather drum harness strap -->
+            <rect x="-26" y="-22" width="52" height="36" rx="14" fill="#2c6eb0"/>
+            <path d="M-20 -18 L20 12" stroke="#5e3a20" stroke-width="6"/>
+            <path d="M20 -18 L-20 12" stroke="#5e3a20" stroke-width="6"/>
+            <rect x="-6" y="-7" width="12" height="9" rx="2" fill="url(#carol-gold-g)"/>
+            <!-- Fluttering festive scarf -->
+            <rect x="-18" y="-22" width="36" height="9" rx="4" fill="#c8282c"/>
+            <g transform="translate(14, -15)"><path class="carol-scarf" d="M0 0 Q10 12 6 24 L-2 22 Q0 10 -4 0 Z" fill="#b82328"/></g>
+
+            <!-- High-Detail Bass Drum w/ 3D Shell Rim, V-Laced Tension Ropes, Brass Lugs & Shockwave -->
+            <g class="carol-drum-bounce">
+              <circle cx="0" cy="24" r="47" fill="none" stroke="#ffe17d" stroke-width="2.6" opacity="0.55" class="carol-beat-ring"/>
+              <!-- Outer painted wooden drum shell -->
+              <circle cx="0" cy="24" r="46" fill="#9c1c20"/>
+              <circle cx="0" cy="24" r="43" fill="#c8282c"/>
+              <!-- V-laced cream tension ropes along hoop -->
+              <path d="M0,-18 L12,-14 L22,-8 L32,2 L39,14 L42,24 L39,34 L32,46 L22,56 L12,62 L0,66 L-12,62 L-22,56 L-32,46 L-39,34 L-42,24 L-39,14 L-32,2 L-22,-8 L-12,-14 Z" fill="none" stroke="#f5efe2" stroke-width="1.3" opacity="0.68"/>
+              <!-- Radial drumhead parchment -->
+              <circle cx="0" cy="24" r="36.5" fill="url(#carol-drum-g)"/>
+              <circle cx="0" cy="24" r="32" fill="none" stroke="#d9ccb0" stroke-width="1.1"/>
+              <!-- Layered star emblem w/ gold outline & bright core -->
+              <polygon points="0,2 6.5,17 22,18 10,28.5 14,44 0,35 -14,44 -10,28.5 -22,18 -6.5,17" fill="#2b8c52" stroke="#185430" stroke-width="1.8"/>
+              <polygon points="0,10 3.5,19 12,19.5 5.5,25.5 7.5,34 0,29 -7.5,34 -5.5,25.5 -12,19.5 -3.5,19" fill="#46ab6c" stroke="none"/>
+              <!-- 8 shiny brass rim lugs -->
+              <g fill="url(#carol-gold-g)" stroke="#1b1412" stroke-width="1.2">
+                <circle cx="0" cy="-16" r="3.4"/><circle cx="28" cy="-4" r="3.4"/>
+                <circle cx="40" cy="24" r="3.4"/><circle cx="28" cy="52" r="3.4"/>
+                <circle cx="0" cy="64" r="3.4"/><circle cx="-28" cy="52" r="3.4"/>
+                <circle cx="-40" cy="24" r="3.4"/><circle cx="-28" cy="-4" r="3.4"/>
+              </g>
+            </g>
+
+            <!-- Bent Arms & Hands Gripping Drum Mallets w/ Felt Heads -->
+            <g class="carol-stick-l">
+              <path d="M-24 -8 Q-44 -4 -44 10" fill="none" stroke="#2c6eb0" stroke-width="11"/>
+              <line x1="-43" y1="8" x2="-49" y2="-38" stroke="#c89e52" stroke-width="5.2"/>
+              <circle cx="-49" cy="-40" r="7.5" fill="#fffaf0"/>
+              <circle cx="-51" cy="-42" r="2.2" fill="#ffffff" stroke="none"/>
+              <circle cx="-44" cy="9" r="7" fill="#e6b38f"/>
+            </g>
+            <g class="carol-stick-r">
+              <path d="M24 -8 Q44 -4 44 10" fill="none" stroke="#2c6eb0" stroke-width="11"/>
+              <line x1="43" y1="8" x2="49" y2="-38" stroke="#c89e52" stroke-width="5.2"/>
+              <circle cx="49" cy="-40" r="7.5" fill="#fffaf0"/>
+              <circle cx="47" cy="-42" r="2.2" fill="#ffffff" stroke="none"/>
+              <circle cx="44" cy="9" r="7" fill="#e6b38f"/>
+            </g>
+
+            <!-- Expressive Head, Hair Highlights & Singing Face -->
+            <circle cx="0" cy="-44" r="28" fill="#dda47d"/>
+            <ellipse cx="-16" cy="-38" rx="6" ry="3.6" fill="#e67e73" stroke="none" opacity="0.54"/>
+            <ellipse cx="16" cy="-38" rx="6" ry="3.6" fill="#e67e73" stroke="none" opacity="0.54"/>
+            <path d="M-28 -48 Q-24 -78 0 -78 Q26 -78 28 -48 Q12 -60 0 -52 Q-14 -60 -28 -48 Z" fill="#1e1714"/>
+            <path d="M-15 -66 Q-2 -73 12 -65" fill="none" stroke="#4f403b" stroke-width="2.6"/>
+            <path d="M-15 -54 Q-9 -58 -3 -54 M3 -54 Q9 -58 15 -54" fill="none" stroke="#1e1714" stroke-width="2.4"/>
+            <ellipse cx="-9" cy="-47" rx="5.5" ry="7" fill="#fff"/><ellipse cx="9" cy="-47" rx="5.5" ry="7" fill="#fff"/>
+            <circle cx="-8" cy="-46" r="2.8" fill="#111"/><circle cx="10" cy="-46" r="2.8" fill="#111"/>
+            <circle cx="-9.5" cy="-48" r="1.2" fill="#fff" stroke="none"/><circle cx="8.5" cy="-48" r="1.2" fill="#fff" stroke="none"/>
+            <ellipse cx="0" cy="-35" rx="6.5" ry="5" fill="#c77e56"/>
+            <g transform="translate(0, -24)"><ellipse class="carol-sing-mouth sm4" cx="0" cy="0" rx="8.5" ry="7" fill="#6b1d22"/></g>
+          </g></g>
+
+          <!-- Pink shirt dancing kid w/ knit sweater zigzag & bouncy Santa hat pom -->
+          <g transform="translate(242, 496)"><g class="carol-dancer carol-d4" stroke="#1b1412" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M-10 38 L-14 70" stroke="#233754" stroke-width="9.5"/>
+            <path d="M10 38 L18 62" stroke="#233754" stroke-width="9.5"/>
+            <ellipse cx="-16" cy="72" rx="12" ry="6.2" fill="#54321a"/>
+            <path d="M-26 75 Q-16 78 -6 75" stroke="#e5dcc8" stroke-width="1.6" fill="none"/>
+            <ellipse cx="20" cy="64" rx="12" ry="6.2" fill="#54321a"/>
+            <path d="M10 67 Q20 70 30 67" stroke="#e5dcc8" stroke-width="1.6" fill="none"/>
+            <g class="carol-arm-l">
+              <path d="M-20 12 Q-38 8 -40 -14" fill="none" stroke="#d9587a" stroke-width="10"/>
+              <path d="M-35 -10 L-45 -10" stroke="#f5efe2" stroke-width="2.8"/>
+              <circle cx="-40" cy="-16" r="7.2" fill="#e6b38f"/>
+            </g>
+            <g class="carol-arm-r">
+              <path d="M20 12 Q38 8 40 -14" fill="none" stroke="#d9587a" stroke-width="10"/>
+              <path d="M35 -10 L45 -10" stroke="#f5efe2" stroke-width="2.8"/>
+              <circle cx="40" cy="-16" r="7.2" fill="#e6b38f"/>
+            </g>
+            <rect x="-22" y="2" width="44" height="42" rx="12" fill="#d9587a"/>
+            <!-- Cozy holiday sweater zigzag knit pattern -->
+            <polyline points="-18,30 -12,24 -6,30 0,24 6,30 12,24 18,30" fill="none" stroke="#fff6eb" stroke-width="2.2" opacity="0.88"/>
+            <circle cx="0" cy="12" r="2.2" fill="#fff"/>
+            <circle cx="0" cy="-22" r="24" fill="#dda47d"/>
+            <ellipse cx="-14" cy="-16" rx="5" ry="3" fill="#e67e73" stroke="none" opacity="0.5"/>
+            <ellipse cx="14" cy="-16" rx="5" ry="3" fill="#e67e73" stroke="none" opacity="0.5"/>
+            <path d="M-13 -31 Q-8 -34 -3 -31 M3 -31 Q8 -34 13 -31" fill="none" stroke="#1e1714" stroke-width="2"/>
+            <ellipse cx="-8" cy="-23" rx="4.5" ry="6" fill="#fff"/><ellipse cx="8" cy="-23" rx="4.5" ry="6" fill="#fff"/>
+            <circle cx="-7" cy="-22" r="2.4" fill="#111"/><circle cx="9" cy="-22" r="2.4" fill="#111"/>
+            <circle cx="-8.2" cy="-23.5" r="1" fill="#fff" stroke="none"/><circle cx="7.8" cy="-23.5" r="1" fill="#fff" stroke="none"/>
+            <ellipse cx="0" cy="-14" rx="5" ry="4" fill="#c77e56"/>
+            <g transform="translate(0, -4)"><ellipse class="carol-sing-mouth sm5" cx="0" cy="0" rx="6.5" ry="5.5" fill="#6b1d22"/></g>
+            <path d="M-24 -32 C-18 -64, 20 -64, 24 -32 Z" fill="#c8282c"/>
+            <rect x="-26" y="-38" width="52" height="10" rx="5" fill="#f7f2e8"/>
+            <g transform="translate(28, -32)"><circle class="carol-pom" cx="0" cy="0" r="7.5" fill="#f7f2e8"/></g>
+          </g></g>
+
+          <!-- Teal side-drummer (far right) with shoulder strap, brass lugs, cross-laced snare & bent arms -->
+          <g transform="translate(332, 466)"><g class="carol-dancer carol-d5" stroke="#1b1412" stroke-width="2.3" stroke-linejoin="round">
+            <path d="M-10 42 L-14 72" stroke="#233754" stroke-width="9.5"/>
+            <path d="M10 42 L14 72" stroke="#233754" stroke-width="9.5"/>
+            <ellipse cx="-16" cy="74" rx="12" ry="6.2" fill="#54321a"/>
+            <path d="M-26 77 Q-16 80 -6 77" stroke="#e5dcc8" stroke-width="1.6" fill="none"/>
+            <ellipse cx="16" cy="74" rx="12" ry="6.2" fill="#54321a"/>
+            <path d="M6 77 Q16 80 26 77" stroke="#e5dcc8" stroke-width="1.6" fill="none"/>
+            <rect x="-22" y="4" width="44" height="42" rx="12" fill="#1e8a8a"/>
+            <path d="M-14 4 L18 28" stroke="#5e3a20" stroke-width="5"/>
+            <path d="M-12 4 Q0 14 12 4" fill="none" stroke="#f5efe2" stroke-width="2"/>
+            <!-- Detailed Snare Drum w/ metallic rims & brass tension rods -->
+            <rect x="-28" y="24" width="56" height="26" rx="4" fill="#2f5b8a"/>
+            <rect x="-29" y="44" width="58" height="6" rx="2" fill="#cfd6de"/>
+            <path d="M-22 28 L-10 46 L0 28 L10 46 L22 28" fill="none" stroke="#f5efe2" stroke-width="1.6"/>
+            <g fill="url(#carol-gold-g)" stroke="#1b1412" stroke-width="0.9">
+              <rect x="-21" y="27" width="3" height="17"/><rect x="0" y="27" width="3" height="17"/><rect x="19" y="27" width="3" height="17"/>
+            </g>
+            <ellipse cx="0" cy="24" rx="28" ry="8" fill="#f5efe2"/>
+            <g class="carol-stick-l">
+              <path d="M-22 10 Q-28 6 -24 2" fill="none" stroke="#1e8a8a" stroke-width="8"/>
+              <line x1="-26" y1="2" x2="-8" y2="24" stroke="#c89e52" stroke-width="4.5"/>
+              <circle cx="-8" cy="24" r="3.8" fill="#f5efe2"/>
+              <circle cx="-25" cy="4" r="5" fill="#e6b38f"/>
+            </g>
+            <g class="carol-stick-r">
+              <path d="M22 10 Q28 6 24 2" fill="none" stroke="#1e8a8a" stroke-width="8"/>
+              <line x1="26" y1="2" x2="8" y2="24" stroke="#c89e52" stroke-width="4.5"/>
+              <circle cx="8" cy="24" r="3.8" fill="#f5efe2"/>
+              <circle cx="25" cy="4" r="5" fill="#e6b38f"/>
+            </g>
+            <circle cx="0" cy="-18" r="23" fill="#dda47d"/>
+            <ellipse cx="-13" cy="-13" rx="4.5" ry="2.8" fill="#e67e73" stroke="none" opacity="0.5"/>
+            <ellipse cx="13" cy="-13" rx="4.5" ry="2.8" fill="#e67e73" stroke="none" opacity="0.5"/>
+            <path d="M-23 -22 Q-18 -44 0 -44 Q20 -44 23 -22 Z" fill="#1e1714"/>
+            <path d="M-12 -26 Q-7 -29 -2 -26 M2 -26 Q7 -29 12 -26" fill="none" stroke="#1e1714" stroke-width="2"/>
+            <ellipse cx="-7" cy="-19" rx="4" ry="5.5" fill="#fff"/><ellipse cx="7" cy="-19" rx="4" ry="5.5" fill="#fff"/>
+            <circle cx="-6" cy="-18" r="2.2" fill="#111"/><circle cx="8" cy="-18" r="2.2" fill="#111"/>
+            <circle cx="-7" cy="-19.5" r="0.9" fill="#fff" stroke="none"/><circle cx="7" cy="-19.5" r="0.9" fill="#fff" stroke="none"/>
+            <g transform="translate(0, -2)"><ellipse class="carol-sing-mouth sm6" cx="0" cy="0" rx="6" ry="5" fill="#6b1d22"/></g>
+          </g></g>
+        </svg>
+
+        <!-- Minimal floating Next pill only (zero UI clutter) -->
+        <button class="btn reel-next-btn" id="btn-to-cards" type="button">
+          <span>Next</span>
+        </button>
+      </section>
+
+      <!-- STAGE 3: Matte Crimson "Happy Christmas" + Tactile Matte Tree + Pure ASCII Roses -->
+      <section class="stage stage-p3-matte" id="stage-3" data-stage="3" aria-label="Happy Christmas greeting">
+        <!-- Pure monospaced HTML/CSS ASCII rose columns (zero sparkle watermark) -->
+        <pre class="sg-ascii sg-ascii-l" aria-hidden="true">  @--*
+ \\**//
+  \  /
+  _)(_
+  || |
+\-._.-*
+\_\|/_/
+  \  /
+ |`. / +
+  \|/
+ /,-^-)_
+(| (@) )
+ \__--/
+  `-*'
+  \--'/
+   \/
+ /`..
+  @--*
+ \,**,/
+  \  /
+  _)(_
+   \|/
+  \/|\/
+  \  /
++./-`-
+  ,-*-
+ /|(@))
+  \__/'
+ /`..
+  \  /
++.  -+
+ /`*-_
+/( @ )
+ \_-_/
+  | |
+ /`-`-`
+| (@) |
+ `---'</pre>
+        <pre class="sg-ascii sg-ascii-r" aria-hidden="true">*--@
+\\**//
+ \  /
+ _)(_
+ | ||
+*-._.-/
+\_\|/_/
+ \  /
++ / .'|
+ \|/
+_(^-.,\
+( (@) |)
+ \--__/
+  `*-'
+ \`--/
+  \/
+ ..'\
+*--@
+\,**,/
+ \  /
+ _)(_
+ \|/
+\/|\/
+ \  /
+-`-/.+
+ -*-
+((@)|\
+ `\__/
+ ..'\
+ \  /
++-  .+
+_-*`\
+( @ )\
+\_-_/
+ | |
+`-`-'\
+| (@) |
+ `---'</pre>
+
+        <div class="stage-inner p3m-inner">
+          <h2 class="p3m-title">Happy<br>Christmas</h2>
+
+          <!-- Tactile matte snow-dusted Christmas tree + snow mound + gifts + floating ASCII stars -->
+          <div class="p3m-tree-wrap">
+            <span class="p3m-ascii-star s1" aria-hidden="true">+</span>
+            <span class="p3m-ascii-star s2" aria-hidden="true">*</span>
+            <span class="p3m-ascii-star s3" aria-hidden="true">+</span>
+
+            <svg class="p3m-tree-svg" viewBox="0 0 260 280" role="img" aria-label="Snow-dusted matte green Christmas tree with cream ribbon, baubles, star, and two wrapped gifts">
+              <!-- Subtle flat snow dots -->
+              <g fill="#f6efe2" opacity="0.82">
+                <circle cx="52" cy="48" r="2"/>
+                <circle cx="88" cy="30" r="1.6"/>
+                <circle cx="176" cy="40" r="2"/>
+                <circle cx="212" cy="76" r="1.8"/>
+                <circle cx="42" cy="148" r="1.8"/>
+                <circle cx="218" cy="166" r="1.6"/>
+              </g>
+
+              <!-- Matte oval white snow mound -->
+              <ellipse cx="130" cy="244" rx="92" ry="18" fill="#efeae0"/>
+              <ellipse cx="130" cy="240" rx="84" ry="13" fill="#f9f6f0"/>
+
+              <!-- Chunky matte brown trunk -->
+              <path d="M116 206 L144 206 L146 240 Q130 246 114 240 Z" fill="#5e3d26"/>
+
+              <!-- Bottom evergreen bough tier -->
+              <path d="M130 132 C108 164, 72 192, 46 206 C62 216, 84 214, 96 206 C108 218, 122 218, 130 210 C138 218, 152 218, 164 206 C176 214, 198 216, 214 206 C188 192, 152 164, 130 132 Z" fill="#215035"/>
+              <!-- Snow patches on bottom tier -->
+              <path d="M54 204 Q74 196 92 204 Q74 210 54 204 Z" fill="#f4efe6"/>
+              <path d="M170 202 Q190 194 208 202 Q188 209 170 202 Z" fill="#f4efe6"/>
+
+              <!-- Middle-lower bough tier -->
+              <path d="M130 98 C110 128, 82 152, 60 168 C74 176, 94 174, 106 168 C118 178, 142 178, 154 168 C166 174, 186 176, 200 168 C178 152, 150 128, 130 98 Z" fill="#2a6241"/>
+              <path d="M68 164 Q88 156 104 164 Q86 170 68 164 Z" fill="#f6f1e8"/>
+              <path d="M158 162 Q176 154 192 162 Q176 169 158 162 Z" fill="#f6f1e8"/>
+
+              <!-- Middle-upper bough tier -->
+              <path d="M130 68 C114 96, 92 118, 76 132 C92 140, 112 138, 130 130 C148 138, 168 140, 184 132 C168 118, 146 96, 130 68 Z" fill="#32704b"/>
+              <path d="M84 128 Q104 120 122 128 Q102 134 84 128 Z" fill="#f7f3eb"/>
+              <path d="M142 126 Q160 120 176 126 Q160 132 142 126 Z" fill="#f7f3eb"/>
+
+              <!-- Top bough tier + snowy cap -->
+              <path d="M130 42 C116 68, 102 88, 92 100 C110 108, 150 108, 168 100 C158 88, 144 68, 130 42 Z" fill="#397c54"/>
+              <path d="M130 42 C121 56, 114 66, 108 72 C122 78, 138 78, 152 72 C146 66, 139 56, 130 42 Z" fill="#f7f3eb"/>
+
+              <!-- Matte cream ribbon garland draped across boughs -->
+              <path d="M104 92 Q130 106 156 92" fill="none" stroke="#efe2c4" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M88 124 Q130 144 172 124" fill="none" stroke="#efe2c4" stroke-width="6" stroke-linecap="round"/>
+              <path d="M72 162 Q130 184 188 162" fill="none" stroke="#efe2c4" stroke-width="6.5" stroke-linecap="round"/>
+              <path d="M58 198 Q130 220 202 198" fill="none" stroke="#efe2c4" stroke-width="6.5" stroke-linecap="round"/>
+
+              <!-- Minimal matte cream baubles & crimson beads (zero glow/flare) -->
+              <circle cx="116" cy="94" r="5" fill="#f2e7ce"/>
+              <circle cx="144" cy="96" r="4.2" fill="#b4282d"/>
+              <circle cx="96" cy="126" r="5.5" fill="#f2e7ce"/>
+              <circle cx="132" cy="134" r="4.5" fill="#b4282d"/>
+              <circle cx="162" cy="128" r="5.2" fill="#f2e7ce"/>
+              <circle cx="80" cy="164" r="5.5" fill="#b4282d"/>
+              <circle cx="112" cy="170" r="6" fill="#f2e7ce"/>
+              <circle cx="148" cy="172" r="4.5" fill="#b4282d"/>
+              <circle cx="178" cy="164" r="5.8" fill="#f2e7ce"/>
+              <circle cx="68" cy="200" r="5" fill="#f2e7ce"/>
+              <circle cx="102" cy="204" r="4.6" fill="#b4282d"/>
+              <circle cx="158" cy="206" r="5.2" fill="#f2e7ce"/>
+              <circle cx="190" cy="200" r="4.6" fill="#b4282d"/>
+
+              <!-- Matte pale-yellow star topper -->
+              <polygon points="130,16 135,28 148,29 138,37 141,50 130,43 119,50 122,37 112,29 125,28" fill="#ead178"/>
+
+              <!-- Left Gift Box: cream with forest-green ribbon -->
+              <g transform="translate(74, 212)">
+                <rect width="34" height="30" rx="2" fill="#ece0c8"/>
+                <rect x="14" width="6" height="30" fill="#24563a"/>
+                <rect y="12" width="34" height="6" fill="#24563a"/>
+                <ellipse cx="13" cy="-2" rx="6" ry="3.5" transform="rotate(-18 13 -2)" fill="#24563a"/>
+                <ellipse cx="21" cy="-2" rx="6" ry="3.5" transform="rotate(18 21 -2)" fill="#24563a"/>
+              </g>
+
+              <!-- Right Gift Box: forest-green with cream ribbon -->
+              <g transform="translate(152, 216)">
+                <rect width="34" height="28" rx="2" fill="#24563a"/>
+                <rect x="14" width="6" height="28" fill="#ece0c8"/>
+                <rect y="11" width="34" height="6" fill="#ece0c8"/>
+                <ellipse cx="13" cy="-2" rx="6" ry="3.5" transform="rotate(-18 13 -2)" fill="#ece0c8"/>
+                <ellipse cx="21" cy="-2" rx="6" ry="3.5" transform="rotate(18 21 -2)" fill="#ece0c8"/>
+              </g>
+            </svg>
+          </div>
+
+          <p class="p3m-wish">Wishing you warmth, joy,<br>and peaceful moments, <span id="happy-to">Friend</span>.</p>
+
+          <button class="btn sg-next-btn" id="btn-to-history" type="button">
+            <span>Next</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STAGE 4: High-Detail Portrait History & Meaning Reel (Subtitles + ke-ke-ke sound only) -->
+      <section class="stage stage-history-reel" id="stage-4" data-stage="4" aria-label="History and meaning of Christmas">
+        <!-- Optional drop-in MP4 slot: place assets/history.mp4 to swap in your own video -->
+        <video id="history-mp4" class="history-mp4" playsinline loop preload="none" hidden>
+          <source src="assets/history.mp4" type="video/mp4">
+        </video>
+
+        <!-- Live atmospheric canvas: falling snow, golden dust motes & shimmering light particles -->
+        <canvas id="reel-fx-canvas" aria-hidden="true"></canvas>
+
+        <!-- 4 High-Detail Full-Portrait Animated Illustrated Scenes -->
+        <div class="reel-scenes" id="reel-scenes" aria-hidden="true">
+          <!-- Scene 0: Star of Bethlehem & Nativity Night -->
+          <svg class="reel-scene active" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="hr0-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#050b18"/>
+                <stop offset="48%" stop-color="#13233f"/>
+                <stop offset="80%" stop-color="#28354f"/>
+                <stop offset="100%" stop-color="#483b4a"/>
+              </linearGradient>
+              <radialGradient id="hr0-star-halo" cx="50%" cy="22%" r="42%">
+                <stop offset="0%" stop-color="#fff6cc" stop-opacity="0.98"/>
+                <stop offset="28%" stop-color="#f2c45a" stop-opacity="0.45"/>
+                <stop offset="68%" stop-color="#d49334" stop-opacity="0.1"/>
+                <stop offset="100%" stop-color="#d49334" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="hr0-beam" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff2b5" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#fff2b5" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <rect width="360" height="640" fill="url(#hr0-sky)"/>
+            <rect width="360" height="640" fill="url(#hr0-star-halo)" class="p3-candle"/>
+            <!-- Volumetric Starlight Beam -->
+            <polygon points="180,142 66,512 294,512" fill="url(#hr0-beam)"/>
+            <!-- Rotating delicate starlight rays -->
+            <g transform="translate(180,142)"><g class="reel-rays" opacity="0.26" stroke="#fff3c4" stroke-width="2">
+              <line x1="0" y1="-96" x2="0" y2="96"/><line x1="-96" y1="0" x2="96" y2="0"/>
+              <line x1="-68" y1="-68" x2="68" y2="68"/><line x1="68" y1="-68" x2="-68" y2="68"/>
+            </g></g>
+            <!-- Blazing 8-point Star of Bethlehem -->
+            <g transform="translate(180,142)" fill="#fff4be" class="p3-twinkle">
+              <path d="M0,-46 L6,-10 L36,0 L6,10 L0,76 L-6,10 L-36,0 L-6,-10 Z"/>
+              <circle r="9" fill="#ffffff"/>
+            </g>
+            <!-- Dense starry constellation field -->
+            <g fill="#f7eed7" class="p3-twinkle">
+              <circle cx="42" cy="72" r="1.6"/><circle cx="88" cy="44" r="1.2"/><circle cx="118" cy="96" r="1.8"/>
+              <circle cx="248" cy="64" r="1.6"/><circle cx="292" cy="42" r="1.4"/><circle cx="322" cy="118" r="1.9"/>
+              <circle cx="64" cy="186" r="1.4"/><circle cx="302" cy="216" r="1.7"/><circle cx="142" cy="238" r="1.2"/>
+            </g>
+            <!-- Far desert mountain ridge -->
+            <path d="M0 402 Q84 362 178 394 T360 368 L360 640 L0 640 Z" fill="#17243c"/>
+            <!-- Mid hill + Bethlehem village skyline (domes & warm windows) -->
+            <path d="M0 442 Q96 402 184 432 T360 412 L360 640 L0 640 Z" fill="#0f182a"/>
+            <g fill="#1c273c">
+              <rect x="38" y="422" width="32" height="28"/>
+              <rect x="78" y="416" width="26" height="32"/>
+              <path d="M78 416 A13 11 0 0 1 104 416 Z"/>
+              <rect x="262" y="418" width="34" height="30"/>
+              <path d="M266 418 A13 12 0 0 1 292 418 Z"/>
+              <!-- Slender palm silhouettes -->
+              <path d="M22 448 Q26 416 20 392" stroke="#162133" stroke-width="4" fill="none"/>
+              <path d="M20 392 Q6 388 0 398 M20 392 Q34 388 40 396" stroke="#162133" stroke-width="2.5" fill="none"/>
+              <path d="M336 442 Q332 410 340 386" stroke="#162133" stroke-width="4" fill="none"/>
+              <path d="M340 386 Q326 382 320 390 M340 386 Q354 382 360 392" stroke="#162133" stroke-width="2.5" fill="none"/>
+            </g>
+            <!-- Tiny village glowing windows -->
+            <g fill="#f5c660" opacity="0.88" class="p3-candle">
+              <rect x="46" y="432" width="4" height="5"/><rect x="58" y="432" width="4" height="5"/>
+              <rect x="88" y="428" width="4" height="5"/><rect x="274" y="428" width="5" height="6"/>
+            </g>
+            <!-- Foreground hill + Nativity stable silhouette w/ glowing manger -->
+            <path d="M0 478 Q120 448 240 472 T360 458 L360 640 L0 640 Z" fill="#090f1a"/>
+            <g transform="translate(180, 466)">
+              <!-- Warm glowing manger aura -->
+              <circle cx="0" cy="-16" r="36" fill="url(#hr0-star-halo)" class="p3-candle"/>
+              <!-- Timber stable roof -->
+              <polygon points="-48,-18 0,-46 48,-18 42,-14 0,-38 -42,-14" fill="#181e2c"/>
+              <rect x="-38" y="-16" width="6" height="32" fill="#121722"/>
+              <rect x="32" y="-16" width="6" height="32" fill="#121722"/>
+              <!-- Silhouetted Mary, Joseph & glowing manger -->
+              <path d="M-16 14 C-18 -2, -10 -12, -12 -18 C-14 -24, -22 -22, -22 -14 C-22 -6, -24 6, -26 14 Z" fill="#0b0f18"/>
+              <path d="M18 14 C20 -4, 14 -16, 16 -22 C18 -26, 26 -24, 24 -16 C22 -6, 26 4, 28 14 Z" fill="#0b0f18"/>
+              <rect x="-8" y="4" width="16" height="8" rx="3" fill="#2c1d14"/>
+              <circle cx="0" cy="4" r="6" fill="#fff0b5" class="p3-candle"/>
+            </g>
+          </svg>
+
+          <!-- Scene 1: Church, Swinging Golden Bells & Hope -->
+          <svg class="reel-scene" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="hr1-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1a0912"/>
+                <stop offset="52%" stop-color="#451526"/>
+                <stop offset="86%" stop-color="#7c2836"/>
+                <stop offset="100%" stop-color="#b5594b"/>
+              </linearGradient>
+              <radialGradient id="hr1-win" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffe7a3" stop-opacity="0.95"/>
+                <stop offset="60%" stop-color="#f2a93b" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#f2a93b" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="360" height="640" fill="url(#hr1-sky)"/>
+            <!-- Soft twilight moon -->
+            <path d="M84 96 A24 24 0 1 0 106 132 A19 19 0 1 1 84 96 Z" fill="#fff1c7" opacity="0.9"/>
+            <g fill="#ffeab3" opacity="0.88" class="p3-twinkle">
+              <circle cx="54" cy="148" r="1.4"/><circle cx="148" cy="64" r="1.7"/><circle cx="242" cy="78" r="2"/>
+              <circle cx="308" cy="126" r="1.6"/><circle cx="288" cy="204" r="1.4"/>
+            </g>
+            <!-- Distant snow-dusted pine hills -->
+            <path d="M0 442 Q96 408 180 434 T360 416 L360 640 L0 640 Z" fill="#2c1720"/>
+            <!-- Flanking snow-laden pines -->
+            <g fill="#1c2f26">
+              <polygon points="48,434 78,342 108,434"/><polygon points="22,452 54,368 86,452"/>
+              <polygon points="256,434 286,346 316,434"/><polygon points="280,452 314,362 346,452"/>
+            </g>
+            <!-- Detailed Stone Gothic Church -->
+            <polygon points="180,98 142,248 218,248" fill="#24121b"/>
+            <polygon points="180,98 180,248 218,248" fill="#321a25"/>
+            <rect x="138" y="244" width="84" height="236" fill="#321b26"/>
+            <rect x="138" y="244" width="42" height="236" fill="#26141d"/>
+            <!-- Side buttress gables -->
+            <polygon points="104,468 104,358 140,328 140,468" fill="#28151f"/>
+            <polygon points="220,468 220,328 256,358 256,468" fill="#371f2b"/>
+            <!-- Glowing Cross atop spire -->
+            <path d="M180,68 L180,106 M168,82 L192,82" stroke="#f5d17d" stroke-width="4.5" stroke-linecap="round"/>
+            <!-- Open Belfry w/ Swinging Golden Bell + Sound-Wave Rings -->
+            <path d="M160 326 V280 A20 20 0 0 1 200 280 V326 Z" fill="#180c12"/>
+            <circle cx="180" cy="296" r="44" fill="url(#hr1-win)" opacity="0.55" class="p3-candle"/>
+            <g transform="translate(180, 276)"><g class="reel-bell">
+              <path d="M-12 24 C-12 10, -8 2, 0 2 C8 2, 12 10, 12 24 L16 30 L-16 30 Z" fill="#f0c354"/>
+              <circle cx="0" cy="31" r="4" fill="#b88620"/>
+            </g></g>
+            <!-- Expanding sound wave arcs -->
+            <g fill="none" stroke="#ffe7a3" stroke-width="1.6" opacity="0.55" class="reel-sound-waves">
+              <path d="M148 286 A34 34 0 0 0 148 312"/><path d="M212 286 A34 34 0 0 1 212 312"/>
+            </g>
+            <!-- Stained-Glass Rose Window -->
+            <circle cx="180" cy="368" r="22" fill="url(#hr1-win)"/>
+            <circle cx="180" cy="368" r="16" fill="#f7ca62" stroke="#24121b" stroke-width="3"/>
+            <line x1="180" y1="352" x2="180" y2="384" stroke="#24121b" stroke-width="2"/>
+            <line x1="164" y1="368" x2="196" y2="368" stroke="#24121b" stroke-width="2"/>
+            <!-- Arched Glowing Entrance Door -->
+            <path d="M164 466 V422 A16 16 0 0 1 196 422 V466 Z" fill="#f7c962" class="p3-candle"/>
+            <!-- Glowing snowy foreground with dark vignette band for subtitle legibility -->
+            <path d="M0 468 Q120 448 240 464 T360 454 L360 640 L0 640 Z" fill="#3a252d"/>
+            <path d="M160 468 Q180 510 132 586 L228 586 Q188 510 200 468 Z" fill="#5e4047" opacity="0.6"/>
+          </svg>
+
+          <!-- Scene 2: Hearthside Kindness, Lantern & Gifts -->
+          <svg class="reel-scene" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="hr2-fire" cx="50%" cy="55%" r="48%">
+                <stop offset="0%" stop-color="#ffdc7a" stop-opacity="0.72"/>
+                <stop offset="48%" stop-color="#d96b2b" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#2d171c" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="360" height="640" fill="#211014"/>
+            <circle cx="180" cy="286" r="196" fill="url(#hr2-fire)" class="p3-candle"/>
+            <!-- Warm timber wall panels -->
+            <g stroke="#32191e" stroke-width="2" opacity="0.65">
+              <line x1="60" y1="0" x2="60" y2="420"/><line x1="120" y1="0" x2="120" y2="420"/>
+              <line x1="240" y1="0" x2="240" y2="420"/><line x1="300" y1="0" x2="300" y2="420"/>
+            </g>
+            <!-- Stone Fireplace Arch & Crackling Hearth -->
+            <rect x="64" y="168" width="232" height="236" rx="10" fill="#4f3b3b" stroke="#2c1d1f" stroke-width="3"/>
+            <rect x="52" y="152" width="256" height="22" rx="4" fill="#6b442d" stroke="#2c1d1f" stroke-width="2.5"/>
+            <!-- Hanging Stockings -->
+            <g stroke="#261418" stroke-width="2">
+              <path d="M98 174 V212 Q98 228 118 226 Q128 224 126 214 L118 206 V174 Z" fill="#b4282d"/>
+              <rect x="94" y="172" width="28" height="10" rx="4" fill="#f8f2e4"/>
+              <path d="M242 174 V212 Q242 228 262 226 Q272 224 270 214 L262 206 V174 Z" fill="#2b5e43"/>
+              <rect x="238" y="172" width="28" height="10" rx="4" fill="#f8f2e4"/>
+            </g>
+            <!-- Mantel Candles & Holly -->
+            <rect x="132" y="128" width="12" height="24" rx="2" fill="#f8f2e4"/>
+            <path d="M138 114 Q134 122 138 128 Q142 122 138 114 Z" fill="#ffd96b" class="p3-flames"/>
+            <rect x="216" y="132" width="12" height="20" rx="2" fill="#f8f2e4"/>
+            <path d="M222 118 Q218 126 222 132 Q226 126 222 118 Z" fill="#ffd96b" class="p3-flames"/>
+            <!-- Dark hearth opening & animated crackling fire -->
+            <path d="M114 404 V288 A66 62 0 0 1 246 288 V404 Z" fill="#180b0e"/>
+            <g class="p3-flames">
+              <path d="M148 396 C142 346, 168 308, 180 282 C194 312, 218 346, 212 396 Z" fill="#e8702c"/>
+              <path d="M160 396 C158 358, 174 334, 180 314 C188 334, 204 358, 200 396 Z" fill="#f7be4f"/>
+              <path d="M170 396 C170 374, 176 360, 180 344 C184 360, 190 374, 190 396 Z" fill="#fff2b5"/>
+            </g>
+            <!-- Cozy floor & lushly shaded wrapped gifts -->
+            <rect x="0" y="396" width="360" height="244" fill="#1b0e12"/>
+            <g transform="translate(88, 344)" stroke="#401418" stroke-width="2.4">
+              <rect width="68" height="62" rx="6" fill="#b4282d"/>
+              <rect x="28" width="12" height="62" fill="#f8f2e4"/>
+              <rect y="24" width="68" height="12" fill="#f8f2e4"/>
+              <ellipse cx="26" cy="-2" rx="11" ry="6" transform="rotate(-16 26 -2)" fill="#f8f2e4"/>
+              <ellipse cx="42" cy="-2" rx="11" ry="6" transform="rotate(16 42 -2)" fill="#f8f2e4"/>
+            </g>
+            <g transform="translate(174, 356)" stroke="#1a3326" stroke-width="2.4">
+              <rect width="64" height="50" rx="6" fill="#2b5e43"/>
+              <rect x="26" width="12" height="50" fill="#e8b84c"/>
+              <rect y="19" width="64" height="10" fill="#e8b84c"/>
+              <ellipse cx="24" cy="-2" rx="10" ry="5.5" transform="rotate(-16 24 -2)" fill="#e8b84c"/>
+              <ellipse cx="40" cy="-2" rx="10" ry="5.5" transform="rotate(16 40 -2)" fill="#e8b84c"/>
+            </g>
+            <!-- Brass lantern resting softly beside gifts -->
+            <g transform="translate(268, 366)">
+              <circle cx="0" cy="18" r="36" fill="url(#hr2-fire)" class="p3-candle"/>
+              <rect x="-13" y="4" width="26" height="32" rx="5" fill="#ffd96b" stroke="#5c3520" stroke-width="3"/>
+              <path d="M-16 4 L0 -10 L16 4 Z" fill="#5c3520"/>
+              <rect x="-16" y="34" width="32" height="6" rx="2" fill="#5c3520"/>
+            </g>
+          </svg>
+
+          <!-- Scene 3: Gathering With Loved Ones (Layered Snowy Village + Smoke + Family Glow) -->
+          <svg class="reel-scene" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="hr3-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0b1826"/>
+                <stop offset="56%" stop-color="#1e364c"/>
+                <stop offset="86%" stop-color="#3c5266"/>
+                <stop offset="100%" stop-color="#5d6975"/>
+              </linearGradient>
+              <radialGradient id="hr3-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffe599" stop-opacity="0.88"/>
+                <stop offset="100%" stop-color="#f2a93b" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="360" height="640" fill="url(#hr3-sky)"/>
+            <g fill="#ffffff" opacity="0.82" class="p3-twinkle">
+              <circle cx="46" cy="64" r="1.5"/><circle cx="118" cy="40" r="1.8"/><circle cx="218" cy="58" r="1.4"/>
+              <circle cx="294" cy="42" r="2"/><circle cx="332" cy="112" r="1.6"/>
+            </g>
+            <!-- Distant Snowy Mountains -->
+            <polygon points="-20,382 68,266 156,382" fill="#213447"/>
+            <polygon points="108,382 212,248 318,382" fill="#1a2c3e"/>
+            <polygon points="244,382 326,274 404,382" fill="#22364a"/>
+            <!-- Snow peak caps -->
+            <polygon points="68,266 44,302 64,296 76,304 92,302" fill="#dce6ee" opacity="0.72"/>
+            <polygon points="212,248 184,288 206,280 222,290 240,288" fill="#dce6ee" opacity="0.78"/>
+            <!-- Mid Pine Forest Line -->
+            <path d="M0 404 Q90 382 180 398 T360 388 L360 640 L0 640 Z" fill="#15282c"/>
+            <!-- Village Houses w/ Rising Chimney Smoke -->
+            <g transform="translate(88, 358)">
+              <rect x="-18" y="-12" width="10" height="22" fill="#3b2c2a"/>
+              <circle cx="-13" cy="-24" r="5" fill="rgba(255,255,255,0.3)" class="reel-smoke"/>
+              <circle cx="-9" cy="-38" r="7" fill="rgba(255,255,255,0.18)" class="reel-smoke rs2"/>
+            </g>
+            <polygon points="16,442 74,368 132,442" fill="#eef2f5"/>
+            <rect x="26" y="422" width="96" height="68" fill="#2c242c"/>
+            <polygon points="134,432 206,336 278,432" fill="#eef2f5"/>
+            <rect x="144" y="408" width="124" height="84" fill="#352830"/>
+            <polygon points="266,444 316,374 366,444" fill="#e8eef2"/>
+            <rect x="274" y="424" width="84" height="68" fill="#29212a"/>
+            <!-- Warm Golden Windows & Family Glow -->
+            <g class="p3-candle">
+              <circle cx="206" cy="436" r="56" fill="url(#hr3-glow)"/>
+              <rect x="52" y="438" width="26" height="28" rx="3" fill="#ffd970"/>
+              <rect x="172" y="420" width="68" height="44" rx="4" fill="#ffe180"/>
+              <rect x="304" y="440" width="26" height="26" rx="3" fill="#ffd970"/>
+            </g>
+            <!-- Cozy village Christmas tree between cottages -->
+            <g transform="translate(132, 412)">
+              <polygon points="0,0 18,46 -18,46" fill="#214d35"/>
+              <polygon points="0,-16 14,22 -14,22" fill="#2a6143"/>
+              <circle cx="0" cy="-18" r="3.5" fill="#fff0a6" class="p3-candle"/>
+              <circle cx="-5" cy="14" r="1.8" fill="#ffe066"/><circle cx="6" cy="30" r="1.8" fill="#ff6b6b"/>
+            </g>
+            <!-- Dark foreground bank so white subtitles stay ultra legible -->
+            <path d="M0 476 Q180 456 360 478 L360 640 L0 640 Z" fill="#0d1621"/>
+          </svg>
+        </div>
+
+        <!-- Smooth deeper bottom vignette so centered typewriter subtitles pop effortlessly -->
+        <div class="reel-vignette" aria-hidden="true"></div>
+
+        <!-- ONLY clean typewriter subtitles with ke-ke-ke sound! -->
+        <div class="reel-subtitle-stage" aria-live="polite">
+          <p class="reel-type-text" id="reel-type-text"></p>
+        </div>
+
+        <!-- Minimal floating Skip pill -->
+        <button class="btn reel-next-btn" id="btn-to-globe" type="button">
+          <span>Skip</span>
+        </button>
+      </section>
+
+      <!-- STAGE 5: Matte Crimson Interactive Shake Snow Globe -->
+      <section class="stage stage-sg" id="stage-5" data-stage="5" aria-label="Interactive snow globe gift">
+        <!-- Real monospaced ASCII roses framing both edges (razor-sharp at any width, no sparkle watermark) -->
+        <pre class="sg-ascii sg-ascii-l" aria-hidden="true">  @--*
+ \\**//
+  \  /
+  _)(_
+  || |
+\-._.-*
+\_\|/_/
+  \  /
+ |`. / +
+  \|/
+ /,-^-)_
+(| (@) )
+ \__--/
+  `-*'
+  \--'/
+   \/
+ /`..
+  @--*
+ \,**,/
+  \  /
+  _)(_
+   \|/
+  \/|\/
+  \  /
++./-`-
+  ,-*-
+ /|(@))
+  \__/'
+ /`..
+  \  /
++.  -+
+ /`*-_
+/( @ )
+ \_-_/
+  | |
+ /`-`-`
+| (@) |
+ `---'</pre>
+        <pre class="sg-ascii sg-ascii-r" aria-hidden="true">*--@
+\\**//
+ \  /
+ _)(_
+ | ||
+*-._.-/
+\_\|/_/
+ \  /
++ / .'|
+ \|/
+_(^-.,\
+( (@) |)
+ \--__/
+  `*-'
+ \`--/
+  \/
+ ..'\
+*--@
+\,**,/
+ \  /
+ _)(_
+ \|/
+\/|\/
+ \  /
+-`-/.+
+ -*-
+((@)|\
+ `\__/
+ ..'\
+ \  /
++-  .+
+_-*`\
+( @ )\
+\_-_/
+ | |
+`-`-'\
+| (@) |
+ `---'</pre>
+
+        <div class="stage-inner sg-inner">
+          <h2 class="sg-title">Here is my virtual<br>gift to you</h2>
+
+          <!-- Center Hero: Mid-Shake Physical Snow Globe -->
+          <div class="sg-hero-wrap">
+            <!-- Outer white curved shake motion arcs (flash on shake, fade at rest) -->
+            <svg class="sg-motion-arcs" id="sg-motion-arcs" viewBox="0 0 340 340" aria-hidden="true">
+              <g fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round">
+                <!-- Upper-left -->
+                <path d="M52 108 Q64 76 92 56"/>
+                <path d="M64 114 Q74 88 98 70" stroke-width="1.8" opacity="0.85"/>
+                <!-- Upper-right -->
+                <path d="M288 108 Q276 76 248 56"/>
+                <path d="M276 114 Q266 88 242 70" stroke-width="1.8" opacity="0.85"/>
+                <!-- Lower-left -->
+                <path d="M48 228 Q56 254 74 274"/>
+                <path d="M60 226 Q66 248 82 264" stroke-width="1.8" opacity="0.85"/>
+                <!-- Lower-right -->
+                <path d="M292 228 Q284 254 266 274"/>
+                <path d="M280 226 Q274 248 258 264" stroke-width="1.8" opacity="0.85"/>
+              </g>
+            </svg>
+
+            <!-- Tilted Globe + Pedestal Assembly -->
+            <div class="sg-assembly" id="sg-assembly" role="application" aria-label="Snow globe. Shake your phone or tap and drag to swirl.">
+              <div class="sg-dome" id="sg-dome">
+                <!-- Layer 1: Back snow dots (behind cottage & trees for 3D depth) -->
+                <canvas id="sg-back-canvas"></canvas>
+
+                <!-- Layer 2: Grounded winter scene (transparent sky shows solid crimson through!) -->
+                <svg class="sg-scene" viewBox="0 0 260 260" aria-hidden="true">
+                  <!-- Snow bank base -->
+                  <path d="M0 190 Q66 176 130 186 T260 182 L260 260 L0 260 Z" fill="#efeae0"/>
+                  <path d="M0 206 Q88 194 176 210 T260 198 L260 260 L0 260 Z" fill="#fbf8f2"/>
+
+                  <!-- 3 Left Snow-Dusted Pine Trees -->
+                  <g transform="translate(36, 118)">
+                    <rect x="-3" y="56" width="6" height="14" fill="#5c3d28"/>
+                    <polygon points="0,12 20,58 -20,58" fill="#2c6344"/>
+                    <polygon points="0,0 16,38 -16,38" fill="#357550"/>
+                    <path d="M-8 14 Q0 20 8 14 M-12 34 Q0 42 12 34 M-16 52 Q0 60 16 52" stroke="#f7f4ee" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  </g>
+                  <g transform="translate(64, 108) scale(1.06)">
+                    <rect x="-3" y="56" width="6" height="14" fill="#5c3d28"/>
+                    <polygon points="0,12 20,58 -20,58" fill="#245338"/>
+                    <polygon points="0,0 16,38 -16,38" fill="#2e6847"/>
+                    <path d="M-8 14 Q0 20 8 14 M-12 34 Q0 42 12 34 M-16 52 Q0 60 16 52" stroke="#f7f4ee" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  </g>
+                  <g transform="translate(52, 148) scale(0.76)">
+                    <rect x="-3" y="54" width="6" height="12" fill="#5c3d28"/>
+                    <polygon points="0,10 20,56 -20,56" fill="#2f6a48"/>
+                    <polygon points="0,0 15,36 -15,36" fill="#3a7d56"/>
+                    <path d="M-7 13 Q0 18 7 13 M-12 32 Q0 38 12 32" stroke="#f7f4ee" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  </g>
+
+                  <!-- 2 Right Snow-Dusted Pine Trees -->
+                  <g transform="translate(194, 114) scale(1.02)">
+                    <rect x="-3" y="56" width="6" height="14" fill="#5c3d28"/>
+                    <polygon points="0,12 20,58 -20,58" fill="#245338"/>
+                    <polygon points="0,0 16,38 -16,38" fill="#2e6847"/>
+                    <path d="M-8 14 Q0 20 8 14 M-12 34 Q0 42 12 34 M-16 52 Q0 60 16 52" stroke="#f7f4ee" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  </g>
+                  <g transform="translate(218, 134) scale(0.84)">
+                    <rect x="-3" y="56" width="6" height="14" fill="#5c3d28"/>
+                    <polygon points="0,12 20,58 -20,58" fill="#2c6344"/>
+                    <polygon points="0,0 16,38 -16,38" fill="#357550"/>
+                    <path d="M-8 14 Q0 20 8 14 M-12 34 Q0 42 12 34" stroke="#f7f4ee" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  </g>
+
+                  <!-- Cozy Cream Cottage -->
+                  <g transform="translate(86, 128)">
+                    <!-- Chimney -->
+                    <rect x="20" y="0" width="12" height="22" rx="1.5" fill="#9c8a76"/>
+                    <rect x="18" y="-2" width="16" height="5" rx="2" fill="#f7f4ee"/>
+                    <!-- Front & side walls -->
+                    <polygon points="0,34 44,12 88,34 88,72 0,72" fill="#eadec8"/>
+                    <polygon points="0,34 44,12 44,72 0,72" fill="#dfd0b8"/>
+                    <!-- Snow-dusted roof -->
+                    <polygon points="-8,36 44,8 96,36 90,42 44,18 -2,42" fill="#faf7f0"/>
+                    <!-- Warm lit multi-pane windows -->
+                    <rect x="12" y="42" width="16" height="18" rx="1.5" fill="#f7cb6a" stroke="#7d644c" stroke-width="1.4"/>
+                    <line x1="20" y1="42" x2="20" y2="60" stroke="#7d644c" stroke-width="1"/>
+                    <line x1="12" y1="51" x2="28" y2="51" stroke="#7d644c" stroke-width="1"/>
+                    <rect x="60" y="42" width="16" height="18" rx="1.5" fill="#f7cb6a" stroke="#7d644c" stroke-width="1.4"/>
+                    <line x1="68" y1="42" x2="68" y2="60" stroke="#7d644c" stroke-width="1"/>
+                    <line x1="60" y1="51" x2="76" y2="51" stroke="#7d644c" stroke-width="1"/>
+                    <circle cx="44" cy="28" r="5" fill="#f7cb6a" stroke="#7d644c" stroke-width="1.2"/>
+                    <!-- Wooden arched door -->
+                    <path d="M36 72 V54 A8 8 0 0 1 52 54 V72 Z" fill="#7d5238"/>
+                    <circle cx="48" cy="63" r="1.3" fill="#f2cf7e"/>
+                  </g>
+
+                  <!-- Tiny Snowman in Black Top Hat (right) -->
+                  <g transform="translate(182, 174)">
+                    <circle cx="0" cy="18" r="10" fill="#fbfaf6" stroke="#d9d2c8" stroke-width="0.8"/>
+                    <circle cx="0" cy="5" r="7" fill="#fbfaf6" stroke="#d9d2c8" stroke-width="0.8"/>
+                    <!-- Scarf -->
+                    <path d="M-6 10 Q0 13 6 10" stroke="#b4282d" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                    <!-- Top hat -->
+                    <rect x="-7" y="-2" width="14" height="2.4" rx="1" fill="#232022"/>
+                    <rect x="-4.5" y="-10" width="9" height="8.5" rx="1" fill="#232022"/>
+                    <!-- Carrot nose & eyes -->
+                    <circle cx="-2.2" cy="4" r="1" fill="#232022"/>
+                    <circle cx="2.2" cy="4" r="1" fill="#232022"/>
+                    <polygon points="0,5.5 5,6.8 0,7.8" fill="#d97236"/>
+                  </g>
+                </svg>
+
+                <!-- Layer 3: Front particles (dots, crystal snowflakes, yellow stars, pine sprigs) -->
+                <canvas id="sg-front-canvas"></canvas>
+
+                <!-- Layer 4: Spherical glass dome rim & upper-left reflection streaks -->
+                <div class="sg-glass-sheen" aria-hidden="true"></div>
+              </div>
+
+              <!-- Layer 5: Matte Forest-Green Turned Wooden Pedestal Base (clean, no plaque/key) -->
+              <div class="sg-base" aria-hidden="true">
+                <div class="sg-base-rim"></div>
+                <div class="sg-base-body"></div>
+                <div class="sg-base-foot"></div>
+              </div>
+            </div>
+          </div>
+
+          <p class="sg-cue" id="sg-cue">Shake your phone</p>
+          <button class="motion-btn sg-perm-btn" id="btn-motion-perm" type="button" hidden>Enable shake motion</button>
+          <button class="btn sg-next-btn" id="btn-to-letter" type="button">
+            <span>Next</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STAGE 6: Matte Crimson Pure-ASCII Rose Halo + Cotton Envelope + Letter -->
+      <section class="stage stage-letter-p6" id="stage-6" data-stage="6" aria-label="Sealed envelope and letter">
+        <!-- Drifting petal/sparkle burst canvas on seal pop -->
+        <canvas id="petal-canvas" aria-hidden="true"></canvas>
+
+        <!-- Pure monospaced HTML/CSS ASCII rose columns (zero sparkle watermark) -->
+        <pre class="sg-ascii sg-ascii-l" aria-hidden="true">  @--*
+ \\**//
+  \  /
+  _)(_
+  || |
+\-._.-*
+\_\|/_/
+  \  /
+ |`. / +
+  \|/
+ /,-^-)_
+(| (@) )
+ \__--/
+  `-*'
+  \--'/
+   \/
+ /`..
+  @--*
+ \,**,/
+  \  /
+  _)(_
+   \|/
+  \/|\/
+  \  /
++./-`-
+  ,-*-
+ /|(@))
+  \__/'
+ /`..
+  \  /
++.  -+
+ /`*-_
+/( @ )
+ \_-_/
+  | |
+ /`-`-`
+| (@) |
+ `---'</pre>
+        <pre class="sg-ascii sg-ascii-r" aria-hidden="true">*--@
+\\**//
+ \  /
+ _)(_
+ | ||
+*-._.-/
+\_\|/_/
+ \  /
++ / .'|
+ \|/
+_(^-.,\
+( (@) |)
+ \--__/
+  `*-'
+ \`--/
+  \/
+ ..'\
+*--@
+\,**,/
+ \  /
+ _)(_
+ \|/
+\/|\/
+ \  /
+-`-/.+
+ -*-
+((@)|\
+ `\__/
+ ..'\
+ \  /
++-  .+
+_-*`\
+( @ )\
+\_-_/
+ | |
+`-`-'\
+| (@) |
+ `---'</pre>
+
+        <div class="stage-inner p6-inner">
+          <div class="p6-assembly" id="envelope-stage">
+            <!-- Pure ASCII Rose Bouquet Halo tucked behind envelope; blooms outward when opened -->
+            <pre class="p6-ascii-halo" aria-hidden="true">     _,-^-._          \   /          _,-^-._
+    (  (@)  )          \|/          (  (@)  )
+     `--*--'         /-\|/-\         `--*--'
+  _                   \ | /                   _
+ (\)                                         (/)
+  \\                                         //
+   *                                         *
+                                              
+                                              
+                                              
+                                              
+                                              
+  _                                           _
+ (/)     _,-^-._       \|/       _,-^-._     (\)
+        (  (@)  )     / | \     (  (@)  )
+         `--*--'      \_|_/      `--*--'</pre>
+
+            <!-- Sliding warm ivory deckled letter sheet (scrollable for long custom notes!) -->
+            <div class="p6-letter-paper" id="letter-paper" aria-hidden="true">
+              <div class="letter-scroll">
+                <p class="letter-salutation">Dear <span id="letter-to">Friend</span>,</p>
+                <p class="letter-body" id="letter-body"></p>
+                <div class="letter-signoff">
+                  <span>With love,</span>
+                  <strong id="letter-from">Me</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cotton-paper envelope (starts sealed; tap wax seal to open!) -->
+            <button class="p6-envelope" id="envelope-btn" type="button" aria-label="Tap the forest-green wax seal to open your letter">
+              <span class="p6-env-back"></span>
+              <span class="p6-env-flap"></span>
+              <span class="p6-env-front"></span>
+              <span class="p6-env-sides"></span>
+              <span class="p6-env-addressee">For <span id="envelope-to">Friend</span></span>
+              <span class="p6-wax-seal" aria-hidden="true">
+                <svg viewBox="0 0 36 36" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 6v24"/>
+                  <path d="M18 10l-5 5M18 10l5 5"/>
+                  <path d="M18 16l-7 6M18 16l7 6"/>
+                  <path d="M18 22l-6 5M18 22l6 5"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+
+          <p class="p6-tap-cue" id="envelope-hint">Tap the wax seal to open</p>
+          <p class="sr-only" id="letter-eyebrow">A sealed note</p>
+
+          <!-- One solid matte forest-green Next pill button (opens Page 7) -->
+          <button class="btn sg-next-btn p6-next-btn" id="btn-open-builder" type="button">
+            <span>Next</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STAGE 7: Scrollable Create Your Own + Built by stairmoss Credits -->
+      <section class="stage stage-p7" id="stage-7" data-stage="7" aria-label="Create your own card and credits">
+        <!-- Solid matte crimson sticky top backdrop so scrolling content never bleeds behind progress pills -->
+        <div class="p7-sticky-mask" aria-hidden="true"></div>
+
+        <!-- Continuous pure monospaced ASCII rose columns -->
+        <pre class="sg-ascii sg-ascii-l p7-ascii" aria-hidden="true">  @--*
+ \\**//
+  \  /
+  _)(_
+  || |
+\-._.-*
+\_\|/_/
+  \  /
+ |`. / +
+  \|/
+ /,-^-)_
+(| (@) )
+ \__--/
+  `-*'
+  \--'/
+   \/
+ /`..
+  @--*
+ \,**,/
+  \  /
+  _)(_
+   \|/
+  \/|\/
+  \  /
++./-`-
+  ,-*-
+ /|(@))
+  \__/'
+ /`..
+  \  /
++.  -+
+ /`*-_
+/( @ )
+ \_-_/
+  | |
+ /`-`-`
+| (@) |
+ `---'</pre>
+        <pre class="sg-ascii sg-ascii-r p7-ascii" aria-hidden="true">*--@
+\\**//
+ \  /
+ _)(_
+ | ||
+*-._.-/
+\_\|/_/
+ \  /
++ / .'|
+ \|/
+_(^-.,\
+( (@) |)
+ \--__/
+  `*-'
+ \`--/
+  \/
+ ..'\
+*--@
+\,**,/
+ \  /
+ _)(_
+ \|/
+\/|\/
+ \  /
+-`-/.+
+ -*-
+((@)|\
+ `\__/
+ ..'\
+ \  /
++-  .+
+_-*`\
+( @ )\
+\_-_/
+ | |
+`-`-'\
+| (@) |
+ `---'</pre>
+
+        <div class="p7-scroll-wrap" id="p7-scroll-wrap">
+          <!-- TOP VIEW: Create Your Own Form -->
+          <div class="p7-section" id="p7-form">
+            <h2 class="p7-title">Create Your Own</h2>
+
+            <div class="p7-form-stack">
+              <label class="p7-field">
+                <span>To:</span>
+                <input id="p7-to" type="text" maxlength="40" placeholder="Enter friend's name" autocomplete="off">
+              </label>
+
+              <label class="p7-field">
+                <span>From:</span>
+                <input id="p7-from" type="text" maxlength="40" placeholder="Your name" autocomplete="off">
+              </label>
+
+              <label class="p7-field">
+                <span>Message Template:</span>
+                <select id="p7-tpl">
+                  <option value="wholesome">Cozy Holiday Wishes</option>
+                  <option value="funny">Funny</option>
+                  <option value="short">Short &amp; Sweet</option>
+                  <option value="bestfriend">Best Friend</option>
+                  <option value="heartfelt">Heartfelt</option>
+                  <option value="family">Family</option>
+                </select>
+              </label>
+
+              <label class="p7-field">
+                <span>Your Message:</span>
+                <textarea id="p7-msg" rows="3" maxlength="500" placeholder="Write something warm and real..."></textarea>
+              </label>
+
+              <label class="p7-field">
+                <span>Choose Song:</span>
+                <select id="p7-track">
+                  <option value="carol">Kerala Carol Band</option>
+                  <option value="jingle">Jingle Bells</option>
+                  <option value="silent">Silent Night</option>
+                  <option value="wewish">We Wish You</option>
+                  <option value="cozy">Cozy Box</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="p7-cta-stack">
+              <button class="btn p7-btn-outline" id="p7-preview-btn" type="button">Preview Card</button>
+              <button class="btn p7-btn-green" id="p7-copy-btn" type="button">Copy Link</button>
+            </div>
+
+            <div class="p7-share-row" role="group" aria-label="Share card">
+              <button class="p7-mini-pill" id="p7-wa-btn" type="button">WhatsApp</button>
+              <button class="p7-mini-pill" id="p7-ig-btn" type="button">Instagram</button>
+              <button class="p7-mini-pill" id="p7-sms-btn" type="button">Message</button>
+            </div>
+
+            <div class="p7-divider" aria-hidden="true"></div>
+
+            <button class="p7-anchor-cue" id="p7-scroll-down" type="button">
+              <span>Scroll down for credits &amp; source</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+          </div>
+
+          <!-- BOTTOM VIEW: Built by stairmoss Credits & GitHub Profile -->
+          <div class="p7-section p7-credits" id="p7-credits">
+            <button class="p7-anchor-cue" id="p7-scroll-up" type="button">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+              <span>Back to form</span>
+            </button>
+
+            <div class="p7-divider" aria-hidden="true"></div>
+
+            <h2 class="p7-title">Built by stairmoss</h2>
+
+            <!-- Solid matte warm cream open-source creator card with profile avatar -->
+            <div class="p7-creator-card">
+              <p class="p7-card-eyebrow">OPEN SOURCE</p>
+              <div class="p7-profile-row">
+                <img
+                  class="p7-avatar"
+                  src="https://github.com/stairmoss.png"
+                  alt="stairmoss GitHub profile"
+                  onerror="this.style.display='none'"
+                >
+                <svg class="p7-gh-icon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.38-3.37-1.38-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.72 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.96c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.49A10.24 10.24 0 0 0 22 12.23C22 6.58 17.52 2 12 2z"/>
+                </svg>
+                <span class="p7-gh-handle">github.com/stairmoss</span>
+              </div>
+              <p class="p7-card-note">Like this project? View the source, customize it, or drop a star on GitHub.</p>
+            </div>
+
+            <div class="p7-cta-stack">
+              <a class="btn p7-btn-green p7-btn-link" href="https://github.com/stairmoss/wishmass" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3l2.7 5.6 6.2.8-4.5 4.4 1.1 6.2L12 17l-5.5 3 1.1-6.2L3.1 9.4l6.2-.8L12 3z"/>
+                </svg>
+                <span>Star the Repo on GitHub</span>
+              </a>
+              <a class="btn p7-btn-outline p7-btn-link" href="https://github.com/stairmoss" target="_blank" rel="noopener noreferrer">
+                <span>Visit github.com/stairmoss</span>
+              </a>
+            </div>
+
+            <div class="p7-divider" aria-hidden="true"></div>
+
+            <div class="p7-share-block">
+              <h3 class="p7-share-title">Share the Joy</h3>
+              <p class="p7-share-desc">Send a card to friends and share this repo so others can create their own.</p>
+              <div class="p7-share-pair">
+                <button class="p7-pair-pill" id="p7-share-site" type="button">Share This Site</button>
+                <button class="p7-pair-pill" id="p7-share-repo" type="button">Share Repo</button>
+              </div>
+            </div>
+
+            <footer class="p7-footer">
+              <pre class="p7-footer-ascii" aria-hidden="true">*--- + ---*</pre>
+              <a href="https://github.com/stairmoss" target="_blank" rel="noopener noreferrer">github.com/stairmoss</a>
+            </footer>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- STAGE 6: Customize & Send Yours Builder (Bottom sheet on mobile, Split view on PC) -->
+  <div class="builder-backdrop" id="builder-modal" role="dialog" aria-modal="true" aria-labelledby="builder-title" hidden>
+    <div class="builder-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+
+      <div class="builder-layout">
+        <!-- PC Split View: Live Card Preview -->
+        <aside class="builder-preview-pane" aria-label="Live letter preview">
+          <p class="eyebrow">Live Preview</p>
+          <div class="preview-card">
+            <p class="preview-salutation">Dear <span id="preview-to">Friend</span>,</p>
+            <p class="preview-body" id="preview-body"></p>
+            <div class="preview-signoff">
+              <span>Warmly,</span>
+              <strong id="preview-from">Me</strong>
+            </div>
+            <div class="preview-meta">
+              <span id="preview-tpl-pill">Wholesome</span>
+              <span id="preview-track-pill">Jingle Bells</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Form Controls -->
+        <div class="builder-form-pane">
+          <div class="builder-header">
+            <h2 id="builder-title">Make one to send</h2>
+            <button class="icon-btn icon-btn-close" id="btn-close-builder" type="button" aria-label="Close builder">✕</button>
+          </div>
+
+          <div class="form-row-2">
+            <label class="field">
+              <span>To</span>
+              <input id="input-to" type="text" maxlength="40" placeholder="Friend" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>From</span>
+              <input id="input-from" type="text" maxlength="40" placeholder="Me" autocomplete="off">
+            </label>
+          </div>
+
+          <fieldset class="field">
+            <legend>Template</legend>
+            <div class="chip-grid" id="template-picker">
+              <button class="chip active" data-tpl="wholesome" type="button">Wholesome</button>
+              <button class="chip" data-tpl="funny" type="button">Funny</button>
+              <button class="chip" data-tpl="short" type="button">Short &amp; Sweet</button>
+              <button class="chip" data-tpl="bestfriend" type="button">Best Friend</button>
+              <button class="chip" data-tpl="heartfelt" type="button">Heartfelt</button>
+              <button class="chip" data-tpl="family" type="button">Family</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Music track</legend>
+            <div class="chip-grid chip-grid-tracks" id="builder-track-picker">
+              <button class="chip active" data-track="jingle" type="button">Jingle Bells</button>
+              <button class="chip" data-track="silent" type="button">Silent Night</button>
+              <button class="chip" data-track="wewish" type="button">We Wish You</button>
+              <button class="chip" data-track="cozy" type="button">Cozy Box</button>
+            </div>
+          </fieldset>
+
+          <label class="field">
+            <span>Message <small class="field-hint">(edit to write your own)</small></span>
+            <textarea id="input-msg" rows="4" maxlength="500" placeholder="Write something warm and real..."></textarea>
+          </label>
+
+          <div class="share-box">
+            <input id="share-url-output" type="text" readonly aria-label="Shareable greeting link">
+            <button class="btn btn-primary btn-copy" id="btn-copy-link" type="button">Copy Link</button>
+          </div>
+
+          <button class="btn btn-ghost btn-preview-close" id="btn-apply-view" type="button">Preview on Card</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
