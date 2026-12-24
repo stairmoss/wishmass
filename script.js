@@ -604,6 +604,7 @@
       stopHistoryMusic();
       if (typeof stopCarolBeat === 'function') stopCarolBeat();
       if (carolAudio && state.audioUnlocked && !state.isMuted) {
+        if (typeof connectCarolBeatAnalyser === 'function') connectCarolBeatAnalyser(carolAudio);
         carolAudio.currentTime = 0;
         carolAudio.play().catch(() => {});
       }
@@ -614,6 +615,8 @@
         carolAudio.pause();
       }
       if (typeof stopCarolBeat === 'function') stopCarolBeat();
+      const s2 = $('#stage-2');
+      if (s2) s2.classList.remove('beat-hit');
     }
 
     // Stage 3: Animated "Happy Christmas" — play selected song (Jingle Bells by default)
@@ -670,8 +673,62 @@
   /* =========================================================
      STAGE 2: CAROL TEAM FIREWORKS, NOTES, DRUM BEAT & SNOW
      ========================================================= */
+  /* =========================================================
+     STAGE 2: REAL AUDIO-REACTIVE BEAT VIBRATION (synced to carol.mp3 bass drum)
+     ========================================================= */
   let carolBeatTimer = null;
   let carolBeatStep = 0;
+  let carolAnalyser = null;
+  let carolMediaSrc = null;
+  let carolFreqData = null;
+  let carolBassAvg = 90;
+  let carolLastBeatMs = 0;
+  let carolBeatClassTimer = null;
+
+  function connectCarolBeatAnalyser(audioEl) {
+    if (!audioEl || carolAnalyser || !ensureAudio()) return;
+    try {
+      carolMediaSrc = audioCtx.createMediaElementSource(audioEl);
+      carolAnalyser = audioCtx.createAnalyser();
+      carolAnalyser.fftSize = 256;
+      carolAnalyser.smoothingTimeConstant = 0.65;
+      carolFreqData = new Uint8Array(carolAnalyser.frequencyBinCount);
+      carolMediaSrc.connect(carolAnalyser);
+      carolAnalyser.connect(audioCtx.destination);
+    } catch (_) {
+      carolAnalyser = null;
+    }
+  }
+
+  function sampleCarolBeat() {
+    if (state.stage !== 2 || state.isMuted) return;
+    const carolAudio = $('#carol-audio');
+    if (!carolAudio || carolAudio.paused || !carolAnalyser || !carolFreqData) return;
+
+    carolAnalyser.getByteFrequencyData(carolFreqData);
+    // Low bass bins (~40-180 Hz) catch drum kicks cleanly
+    let sum = 0;
+    const binCount = 6;
+    for (let i = 1; i <= binCount; i++) sum += carolFreqData[i];
+    const bass = sum / binCount;
+
+    carolBassAvg = carolBassAvg * 0.9 + bass * 0.1;
+    const now = performance.now();
+    if (bass > 118 && bass > carolBassAvg * 1.24 && now - carolLastBeatMs > 195) {
+      carolLastBeatMs = now;
+      // Subtle crisp haptic thump on Android phones supporting Vibration API
+      if (navigator.vibrate && !prefersReducedMotion) {
+        try { navigator.vibrate(bass > 195 ? 24 : 14); } catch (_) {}
+      }
+      // Subtle visual micro-pulse matching the beat (works on desktop too!)
+      const s2 = $('#stage-2');
+      if (s2 && !prefersReducedMotion) {
+        s2.classList.add('beat-hit');
+        clearTimeout(carolBeatClassTimer);
+        carolBeatClassTimer = setTimeout(() => s2.classList.remove('beat-hit'), 110);
+      }
+    }
+  }
 
   function playDrumKick(now) {
     const osc = audioCtx.createOscillator();
@@ -951,6 +1008,7 @@
       carolCtx.restore();
     }
     carolCtx.globalAlpha = 1;
+    sampleCarolBeat();
   }
 
   /* =========================================================
@@ -1014,6 +1072,8 @@
     reelSceneEls.forEach((el, i) => {
       el.classList.toggle('active', i === reelIndex);
     });
+    const stage4 = $('#stage-4');
+    if (stage4) stage4.dataset.scene = String(reelIndex);
 
     const line = REEL_SLIDES[reelIndex];
     if (prefersReducedMotion) {
@@ -1522,9 +1582,19 @@
   let motionActive = false;
 
   const sgCueEl = $('#sg-cue');
-  if (sgCueEl && !window.isSecureContext) {
-    sgCueEl.textContent = 'Tap or drag the globe to shake';
+  const isDesktopPointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function updateSgCue() {
+    if (!sgCueEl) return;
+    if (isDesktopPointer || window.innerWidth >= 900) {
+      sgCueEl.textContent = 'Shake the snow globe with your mouse';
+    } else if (!window.isSecureContext) {
+      sgCueEl.textContent = 'Tap or drag the globe to shake';
+    } else {
+      sgCueEl.textContent = 'Shake your phone';
+    }
   }
+  updateSgCue();
+  window.addEventListener('resize', updateSgCue);
 
   function handleDeviceMotion(e) {
     motionActive = true;
@@ -1566,9 +1636,7 @@
 
   function attachDeviceMotion() {
     window.addEventListener('devicemotion', handleDeviceMotion, { passive: true });
-    if (sgCueEl && window.isSecureContext) {
-      sgCueEl.textContent = 'Shake your phone';
-    }
+    updateSgCue();
   }
 
   if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
@@ -2067,9 +2135,11 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !builderModal.hidden) closeBuilder();
-    if (builderModal.hidden && state.stage === 3) {
-      if (e.key === 'ArrowRight') stepCard(1);
-      if (e.key === 'ArrowLeft') stepCard(-1);
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (builderModal.hidden) {
+      if (e.key === 'ArrowRight') goToStage(Math.min(7, state.stage + 1));
+      if (e.key === 'ArrowLeft') goToStage(Math.max(1, state.stage - 1));
     }
   });
 
