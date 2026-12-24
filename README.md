@@ -1,6 +1,9 @@
 # WishMass
 
-An interactive, stateless, shareable Christmas greeting web app built with vanilla HTML, CSS, and JavaScript — zero backend, zero database, and zero build step. Ready for Vercel.
+An interactive, stateless, shareable Christmas greeting web app built with vanilla HTML, CSS, and JavaScript — zero backend, zero database, and zero build step.
+
+**Live Site:** https://wishmass.vercel.app/  
+**Repository:** https://github.com/stairmoss/wishmass
 
 ## Features
 
@@ -10,12 +13,20 @@ An interactive, stateless, shareable Christmas greeting web app built with vanil
 4. **History & Meaning Reel (Stage 4):** Full-portrait animated 4-scene reel with typewriter subtitles, `ke-ke-ke` key clicks, live snow/embers/dust canvas, and its own separate calm ambient soundtrack.
 5. **Interactive Snow Globe (Stage 5):** Two-layer circularly clipped fluid snow globe with 3D `DeviceMotion` shake sensing (HTTPS / `localhost`), frame-rate independent physics, drag/tap fallback, and spring wobble.
 6. **Wax-Sealed Envelope & Letter (Stage 6):** Tap the forest-green wax seal to reveal your personalized wish with blooming ASCII roses and drifting petals.
-7. **Create Your Own & Credits (Stage 7):** Customize recipient, sender, template, custom note, and song; copy a shareable URL or redirect directly to WhatsApp, Instagram Story, or SMS.
+7. **Create Your Own & Credits (Stage 7):** Customize recipient, sender, template, custom note, and song; generates ultra-short encoded links (`/#<code>`), shares a personalized 9:16 card photo to WhatsApp/Instagram Stories, and links to GitHub credits.
 
-## URL Query Parameters
+## Short Share Links
+
+Share links encode customization into a compact, UTF-8 safe hash code:
 
 ```text
-?to=Alex&from=Maya&tpl=wholesome&track=jingle&msg=Custom+message
+https://wishmass.vercel.app/#WyJBbGV4IiwiTWF5YSJd
+```
+
+Legacy query parameters are also supported:
+
+```text
+https://wishmass.vercel.app/?to=Alex&from=Maya&tpl=wholesome&track=jingle&msg=Custom+message
 ```
 
 - `to` — Recipient name (default: `Friend`)
